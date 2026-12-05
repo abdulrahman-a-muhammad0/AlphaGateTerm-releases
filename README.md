@@ -6,7 +6,7 @@
 
 [![Latest Release](https://img.shields.io/github/v/release/abdulrahman-a-muhammad0/AlphaGateTerm-releases?style=flat-square&color=10b981)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-0ea5e9?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
+[![Freeware](https://img.shields.io/badge/price-Free%20Forever-64748b?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
 
 AlphaGateTerm is a security-hardened, environment-aware SSH, SFTP, RDP, VNC, Serial, and local shell workstation built for infrastructure operators and DevSecOps engineers. Every installer ships with Electron hardening fuses verified at build time and automatic update support.
 
@@ -86,5 +86,5 @@ Per-user data is stored outside the program install folder (`%APPDATA%\AlphaGate
 
 ## License & Attribution
 
-Released under the **MIT License**.
+Free to download and use (closed-source binary distribution).
 Copyright (c) 2026 Abdulrahman A. Muhammad (AlphaGate). Built on upstream [electerm](https://github.com/electerm/electerm) (Copyright (c) since 2017 ZHAO Xudong, MIT License).

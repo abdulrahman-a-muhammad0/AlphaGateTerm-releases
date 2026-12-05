@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AlphaGateTerm — Security-First Terminal Workstation for DevSecOps, Cloud &amp; SRE</title>
-  <meta name="description" content="AlphaGateTerm is a free, open-source, security-hardened SSH, SFTP, RDP, VNC, Serial, and local shell workstation with zero-clipboard vault, PROD guardrails, fleet fan-out, and Electron Fuses.">
+  <meta name="description" content="AlphaGateTerm is a free, security-hardened SSH, SFTP, RDP, VNC, Serial, and local shell workstation with zero-clipboard vault, PROD guardrails, fleet fan-out, and Electron Fuses.">
   <meta name="author" content="Abdulrahman A. Muhammad">
   <meta property="og:title" content="AlphaGateTerm — Security-First Terminal Workstation">
   <meta property="og:description" content="Environment-aware terminal workstation with DPAPI Vault, OpenBao KV v2, PROD guardrails, Fleet runner, Tunnels, and 27 built-in DevSecOps runbooks.">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="AlphaGateTerm — Security-First Terminal Workstation for DevSecOps, Cloud &amp; SRE">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AlphaGateTerm — Security-First Terminal Workstation">
-  <meta name="twitter:description" content="Free, open-source terminal workstation with zero-clipboard secret injection, PROD guardrails, live secret masking, Fleet runner, and Electron Fuses.">
+  <meta name="twitter:description" content="Free terminal workstation with zero-clipboard secret injection, PROD guardrails, live secret masking, Fleet runner, and Electron Fuses.">
   <meta name="twitter:image" content="https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/assets/og-preview.png">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +62,7 @@
       <div class="container hero-inner">
         <div class="eyebrow">
           <span class="dot-live" aria-hidden="true"></span>
-          <span>MIT Licensed &middot; Free Forever &middot; Windows, macOS &amp; Linux</span>
+          <span>Free Forever &middot; Zero Telemetry &middot; Windows, macOS &amp; Linux</span>
         </div>
 
         <h1>The Security-First Terminal Workstation for <span class="text-gradient">DevSecOps, Cloud &amp; SRE</span></h1>
@@ -218,63 +218,323 @@
       </div>
     </section>
 
-    <!-- Features -->
+    <!-- Features (Interactive 9-Module Explorer) -->
     <section id="features" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">WORKSTATION ARCHITECTURE</span>
-          <h2>Built for High-Stakes Infrastructure Operations</h2>
-          <p>Every tool you reach for during an incident lives in one keyboard-driven workspace instead of six disconnected utilities.</p>
+          <span class="section-kicker">ALL 9 WORKSTATION MODULES</span>
+          <h2>Interactive Preview of Every Core Capability</h2>
+          <p>Select any capability on the left to test-drive its workflow live in the interactive preview panel on the right.</p>
         </div>
 
-        <div class="bento-grid">
-          <article class="card">
-            <div class="card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="9" y1="12" x2="21" y2="12"/></svg>
-            </div>
-            <h3>4-Zone Cockpit &amp; Follow-SSH SFTP</h3>
-            <p>Auto-tagged <code>PROD</code>, <code>STG</code>, and <code>DEV</code> tabs, split terminal grids (<code>1x1</code>, <code>2x1</code>, <code>2x2</code>), Command Jump (<code>Ctrl+K</code>), and SFTP panels that follow your remote working directory automatically.</p>
-          </article>
+        <div class="feature-explorer">
+          <div class="feature-nav" role="tablist" aria-label="AlphaGateTerm Capabilities">
+            <button type="button" class="feature-item active" data-feature="cockpit" role="tab" aria-selected="true">
+              <span class="fi-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="9" y1="12" x2="21" y2="12"/></svg></span>
+              <span class="fi-body">
+                <span class="fi-top"><strong>Obsidian Cockpit &amp; PROD Guard</strong><kbd>Ctrl+K</kbd></span>
+                <span>Auto-tagged PROD/STG/DEV tabs, split grids, Follow-SSH SFTP &amp; command guardrails.</span>
+              </span>
+            </button>
 
-          <article class="card">
-            <div class="card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
-            <h3>Zero-Clipboard Vault &amp; OpenBao</h3>
-            <p>Store secrets encrypted at rest with OS DPAPI/Keychain protection or connect OpenBao / Vault KV v2. Inject credentials straight to PTY stdin with fail-safe lock detection if profiles move across machines.</p>
-          </article>
+            <button type="button" class="feature-item" data-feature="vault" role="tab" aria-selected="false">
+              <span class="fi-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+              <span class="fi-body">
+                <span class="fi-top"><strong>Zero-Clipboard Vault &amp; OpenBao</strong><kbd>Ctrl+Alt+V</kbd></span>
+                <span>DPAPI/Keychain local store and OpenBao KV v2 inject directly into PTY stdin.</span>
+              </span>
+            </button>
 
-          <article class="card">
-            <div class="card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3>Production Guard &amp; Live Masking</h3>
-            <p>Intercepts destructive commands (<code>rm -rf</code>, <code>kubectl delete</code>, <code>terraform destroy</code>, custom regexes) on screen and keystrokes, while masking AWS, GitHub, Slack, JWT, and custom patterns live.</p>
-          </article>
+            <button type="button" class="feature-item" data-feature="masking" role="tab" aria-selected="false">
+              <span class="fi-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <span class="fi-body">
+                <span class="fi-top"><strong>Live Secret Masking &amp; Redaction</strong><kbd>MASK</kbd></span>
+                <span>Masks AWS keys, JWTs, Bearer tokens, and multi-chunk PEM/PGP/.ppk keys on screen.</span>
+              </span>
+            </button>
 
-          <article class="card">
-            <div class="card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </div>
-            <h3>Parallel Fleet Runner &amp; MultiExec</h3>
-            <p>Fan out commands concurrently across multiple SSH targets with redacted output matrices and SHA-256 Markdown reports, or broadcast live keystrokes with a <code>PROD</code> safety interlock.</p>
-          </article>
+            <button type="button" class="feature-item" data-feature="fleet" role="tab" aria-selected="false">
+              <span class="fi-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <span class="fi-body">
+                <span class="fi-top"><strong>Parallel Fleet Runner &amp; MultiExec</strong><kbd>Ctrl+Alt+E</kbd></span>
+                <span>Fan out commands across hosts with SHA-256 reports or guarded live keystroke broadcast.</span>
+              </span>
+            </button>
 
-          <article class="card">
-            <div class="card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </div>
-            <h3>Global SSH Tunnels &amp; NetTools</h3>
-            <p>Inspect and control every Local (<code>-L</code>), Remote (<code>-R</code>), and SOCKS (<code>-D</code>) forward in one console. Run capped TCP port scans, DNS lookups, ping, traceroute, and NIC diagnostics with zero shell injection.</p>
-          </article>
+            <button type="button" class="feature-item" data-feature="tunnels" role="tab" aria-selected="false">
+              <span class="fi-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+              <span class="fi-body">
+                <span class="fi-top"><strong>Global SSH Tunnel Manager</strong><kbd>Ctrl+Alt+T</kbd></span>
+                <span>Manage all Local (-L), Remote (-R), and Dynamic SOCKS (-D) forwards from one view.</span>
+              </span>
+            </button>
 
-          <article class="card">
-            <div class="card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <button type="button" class="feature-item" data-feature="cloud" role="tab" aria-selected="false">
+              <span class="fi-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
+              <span class="fi-body">
+                <span class="fi-top"><strong>Cloud &amp; Kubernetes Context HUD</strong><kbd>Ctrl+Alt+K</kbd></span>
+                <span>Switch KUBECONFIG contexts and view AWS SSO, Azure, GCP, and OpenBao state live.</span>
+              </span>
+            </button>
+
+            <button type="button" class="feature-item" data-feature="nettools" role="tab" aria-selected="false">
+              <span class="fi-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <span class="fi-body">
+                <span class="fi-top"><strong>Built-In Network Diagnostics</strong><kbd>Ctrl+Alt+N</kbd></span>
+                <span>TCP port scanner with DevOps preset, DNS resolver, Ping, Traceroute, and NIC viewer.</span>
+              </span>
+            </button>
+
+            <button type="button" class="feature-item" data-feature="runbooks" role="tab" aria-selected="false">
+              <span class="fi-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+              <span class="fi-body">
+                <span class="fi-top"><strong>27 Built-In Runbooks &amp; Macros</strong><kbd>Scripts</kbd></span>
+                <span>Parameterized {{var}} templates, # mode: exec streaming, and prompt-aware macros.</span>
+              </span>
+            </button>
+
+            <button type="button" class="feature-item" data-feature="audit" role="tab" aria-selected="false">
+              <span class="fi-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <span class="fi-body">
+                <span class="fi-top"><strong>SSH Hygiene, Audit &amp; Cockpit Lock</strong><kbd>Ctrl+Alt+L</kbd></span>
+                <span>Key/known_hosts audit, searchable redacted logs, and instant clipboard-wipe lock.</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="feature-stage">
+            <div class="stage-bar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="stage-title" id="feature-stage-title">Interactive Preview · Obsidian Cockpit &amp; PROD Guard</span>
+              <span class="tag-ok">LIVE SANDBOX</span>
             </div>
-            <h3>Cloud HUD, Runbooks &amp; Safe Macros</h3>
-            <p>Switch <code>KUBECONFIG</code> contexts, run 27 bundled runbooks with self-deleting temp execution, record macros that skip secret prompts and prompt for custom placeholders on replay, and audit sessions safely.</p>
-          </article>
+
+            <div class="stage-body">
+              <!-- 1. Cockpit & PROD Guard -->
+              <div class="feature-pane active" data-feature-pane="cockpit">
+                <div class="stage-header">
+                  <div>
+                    <h3>4-Zone Obsidian Cockpit &amp; PROD Guard</h3>
+                    <p>Switch tab environment and click any command below to test the screen-buffer and keystroke Production Safety Guard.</p>
+                  </div>
+                </div>
+                <div class="stage-controls">
+                  <span class="ctrl-label">Target Tab:</span>
+                  <button type="button" class="stage-btn active" data-cockpit-env="prod">PROD (prod-k8s-eu-01)</button>
+                  <button type="button" class="stage-btn" data-cockpit-env="stg">STG (stg-api-02)</button>
+                  <button type="button" class="stage-btn" data-cockpit-env="dev">DEV (sandbox-01)</button>
+                </div>
+                <div class="stage-controls">
+                  <span class="ctrl-label">Run Command:</span>
+                  <button type="button" class="stage-btn" data-cockpit-cmd="kubectl get pods -n payments">kubectl get pods</button>
+                  <button type="button" class="stage-btn danger-btn" data-cockpit-cmd="terraform destroy -auto-approve">terraform destroy</button>
+                  <button type="button" class="stage-btn danger-btn" data-cockpit-cmd="rm -rf /var/lib/etcd/*">rm -rf /var/lib/etcd/*</button>
+                </div>
+                <div class="stage-terminal" id="cockpit-demo-output">
+                  <div class="term-line"><span class="t-accent" id="cockpit-demo-prompt">ops@prod-k8s-eu-01:~$</span> <span id="cockpit-demo-cmd">Select a command above to simulate execution...</span></div>
+                  <div id="cockpit-demo-result" class="term-line t-muted">Follow-SSH SFTP synced to /etc/kubernetes/manifests &middot; Guard active on PROD tabs.</div>
+                </div>
+              </div>
+
+              <!-- 2. Zero-Clipboard Vault & OpenBao -->
+              <div class="feature-pane" data-feature-pane="vault">
+                <div class="stage-header">
+                  <div>
+                    <h3>Zero-Clipboard Secret Vault &amp; OpenBao KV v2</h3>
+                    <p>Switch secret stores and click <strong>Inject</strong> to stream credentials directly to PTY stdin while keeping the OS clipboard untouched.</p>
+                  </div>
+                </div>
+                <div class="stage-controls">
+                  <button type="button" class="stage-btn active" data-vault-src="dpapi">Local DPAPI Vault</button>
+                  <button type="button" class="stage-btn" data-vault-src="openbao">OpenBao KV v2</button>
+                  <span class="stage-chip" id="vault-clipboard-state">OS Clipboard: UNTOUCHED (0 bytes)</span>
+                </div>
+                <div class="stage-list" id="vault-demo-list">
+                  <div class="stage-row">
+                    <div><strong>prod/db-migration-pass</strong><div class="t-muted" id="vault-meta-1">OS DPAPI &middot; vault-secrets.enc (0600)</div></div>
+                    <button type="button" class="stage-btn" data-vault-inject="prod/db-migration-pass">Inject &rarr; PTY Stdin</button>
+                  </div>
+                  <div class="stage-row">
+                    <div><strong>prod/deploy-ssh-passphrase</strong><div class="t-muted" id="vault-meta-2">OS DPAPI &middot; Auto-wipe clipboard disabled</div></div>
+                    <button type="button" class="stage-btn" data-vault-inject="prod/deploy-ssh-passphrase">Inject &rarr; PTY Stdin</button>
+                  </div>
+                </div>
+                <div class="stage-terminal" id="vault-demo-log">
+                  <div class="term-line"><span class="t-accent">ssh&gt;</span> Enter passphrase for key &apos;~/.ssh/prod_ed25519&apos;: <span class="t-ok" id="vault-inject-status">[awaiting injection]</span></div>
+                </div>
+              </div>
+
+              <!-- 3. Live Secret Masking & Log Redaction -->
+              <div class="feature-pane" data-feature-pane="masking">
+                <div class="stage-header">
+                  <div>
+                    <h3>Live Terminal Secret Masking &amp; Stream Redaction</h3>
+                    <p>Toggle the footer <code>MASK</code> policy chip below to see how credentials, JWTs, and PEM blocks are protected live on screen and in logs.</p>
+                  </div>
+                </div>
+                <div class="stage-controls">
+                  <span class="ctrl-label">MASK Policy:</span>
+                  <button type="button" class="stage-btn active" data-mask-mode="prod">PROD (Active)</button>
+                  <button type="button" class="stage-btn" data-mask-mode="all">ALL Tabs</button>
+                  <button type="button" class="stage-btn" data-mask-mode="off">OFF (Raw Demo)</button>
+                </div>
+                <div class="stage-terminal">
+                  <pre class="stage-pre" id="mask-demo-pre">AWS_ACCESS_KEY_ID=[REDACTED:AWS_KEY]
+Authorization: Bearer [REDACTED:JWT_TOKEN]
+-----BEGIN OPENSSH PRIVATE KEY-----
+[REDACTED:PRIVATE_KEY_BLOCK]
+-----END OPENSSH PRIVATE KEY-----</pre>
+                </div>
+                <div class="stage-note" id="mask-demo-note">Screen output masked AND multi-chunk SessionLog scrubber active for PEM, PGP, and PuTTY .ppk blocks.</div>
+              </div>
+
+              <!-- 4. Parallel Fleet Runner & MultiExec -->
+              <div class="feature-pane" data-feature-pane="fleet">
+                <div class="stage-header">
+                  <div>
+                    <h3>Parallel Fleet Runner &amp; Guarded MultiExec</h3>
+                    <p>Select target hosts and run a parallel check, or arm the live keystroke broadcast banner.</p>
+                  </div>
+                </div>
+                <div class="stage-controls">
+                  <label class="stage-check"><input type="checkbox" data-fleet-host="prod-api-01" checked> prod-api-01 (PROD)</label>
+                  <label class="stage-check"><input type="checkbox" data-fleet-host="prod-api-02" checked> prod-api-02 (PROD)</label>
+                  <label class="stage-check"><input type="checkbox" data-fleet-host="stg-db-01" checked> stg-db-01 (STG)</label>
+                  <button type="button" class="stage-btn active" id="fleet-run-btn">Run Fleet Check</button>
+                  <button type="button" class="stage-btn" id="multiexec-toggle-btn">Arm MultiExec</button>
+                </div>
+                <div class="stage-banner" id="multiexec-banner" hidden>
+                  LIVE BROADCAST ARMED &middot; Typing mirrors to 3 target panes with PROD danger interlock enabled
+                </div>
+                <div class="stage-list" id="fleet-demo-results">
+                  <div class="stage-row"><code>prod-api-01</code><span class="t-ok">exit 0 &middot; 38ms &middot; up 48d</span></div>
+                  <div class="stage-row"><code>prod-api-02</code><span class="t-ok">exit 0 &middot; 42ms &middot; up 48d</span></div>
+                  <div class="stage-row"><code>stg-db-01</code><span class="t-ok">exit 0 &middot; 29ms &middot; up 14d</span></div>
+                </div>
+              </div>
+
+              <!-- 5. Global SSH Tunnel Manager -->
+              <div class="feature-pane" data-feature-pane="tunnels">
+                <div class="stage-header">
+                  <div>
+                    <h3>Global SSH Tunnel &amp; Port-Forward Manager</h3>
+                    <p>Inspect and toggle Local (<code>-L</code>), Remote (<code>-R</code>), and Dynamic SOCKS (<code>-D</code>) forwards across all open SSH sessions.</p>
+                  </div>
+                </div>
+                <div class="stage-list" id="tunnels-demo-list">
+                  <div class="stage-row" data-tunnel-row>
+                    <div><code>-L 127.0.0.1:5432 &rarr; db.internal:5432</code><div class="t-muted">prod-bastion-eu &middot; Local Forward</div></div>
+                    <div class="row-right"><span class="tag-ok" data-tunnel-state>ACTIVE</span><button type="button" class="stage-btn" data-tunnel-toggle>Stop</button></div>
+                  </div>
+                  <div class="stage-row" data-tunnel-row>
+                    <div><code>-D 127.0.0.1:1080</code><div class="t-muted">prod-bastion-eu &middot; Dynamic SOCKS5</div></div>
+                    <div class="row-right"><span class="tag-ok" data-tunnel-state>ACTIVE</span><button type="button" class="stage-btn" data-tunnel-toggle>Stop</button></div>
+                  </div>
+                  <div class="stage-row" data-tunnel-row>
+                    <div><code>-R 0.0.0.0:9000 &rarr; localhost:3000</code><div class="t-muted">stg-webhook-relay &middot; Remote Forward</div></div>
+                    <div class="row-right"><span class="stage-chip" data-tunnel-state>STOPPED</span><button type="button" class="stage-btn" data-tunnel-toggle>Start</button></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 6. Cloud & Kubernetes Context HUD -->
+              <div class="feature-pane" data-feature-pane="cloud">
+                <div class="stage-header">
+                  <div>
+                    <h3>Cloud &amp; Kubernetes Context HUD</h3>
+                    <p>Click a <code>KUBECONFIG</code> context to switch your active cluster and inspect live AWS, Azure, GCP, and OpenBao posture.</p>
+                  </div>
+                </div>
+                <div class="stage-controls">
+                  <button type="button" class="stage-btn active" data-k8s-ctx="prod-eu-central">prod-eu-central (payments)</button>
+                  <button type="button" class="stage-btn" data-k8s-ctx="stg-us-east">stg-us-east (staging)</button>
+                  <button type="button" class="stage-btn" data-k8s-ctx="dev-local">docker-desktop (default)</button>
+                </div>
+                <div class="stage-grid-2">
+                  <div class="stage-mini-card"><span>Active K8s Context</span><strong id="cloud-k8s-active">prod-eu-central</strong></div>
+                  <div class="stage-mini-card"><span>AWS Profile / Region</span><strong id="cloud-aws-active">prod-secops &middot; eu-central-1</strong></div>
+                  <div class="stage-mini-card"><span>OpenBao Endpoint</span><strong>https://vault.internal:8200</strong></div>
+                  <div class="stage-mini-card"><span>Footer Telemetry Chip</span><strong class="t-accent" id="cloud-chip-active">K8S: prod-eu-central [PROD]</strong></div>
+                </div>
+              </div>
+
+              <!-- 7. Built-in Network Diagnostics -->
+              <div class="feature-pane" data-feature-pane="nettools">
+                <div class="stage-header">
+                  <div>
+                    <h3>Built-In Network &amp; SysOps Diagnostics</h3>
+                    <p>Switch diagnostic tools or run a quick DevOps port scan with validated target inputs and zero shell injection.</p>
+                  </div>
+                </div>
+                <div class="stage-controls">
+                  <button type="button" class="stage-btn active" data-net-tab="ports">Port Scan (DevOps Preset)</button>
+                  <button type="button" class="stage-btn" data-net-tab="dns">DNS Resolver</button>
+                  <button type="button" class="stage-btn" data-net-tab="nics">Local NICs</button>
+                  <button type="button" class="stage-btn" id="net-rescan-btn">Re-scan 10.24.0.12</button>
+                </div>
+                <div class="stage-terminal">
+                  <pre class="stage-pre" id="net-demo-pre">TARGET: 10.24.0.12 (DevOps Preset · 64-port cap)
+22/tcp   [OPEN]    4 ms   OpenSSH
+443/tcp  [OPEN]    6 ms   HTTPS Ingress
+5432/tcp [CLOSED]  3 ms   PostgreSQL
+6443/tcp [OPEN]    8 ms   Kubernetes API
+8200/tcp [OPEN]    5 ms   OpenBao API</pre>
+                </div>
+              </div>
+
+              <!-- 8. 27 Built-in Runbooks & Safe Macros -->
+              <div class="feature-pane" data-feature-pane="runbooks">
+                <div class="stage-header">
+                  <div>
+                    <h3>27 Built-In Runbooks &amp; Prompt-Aware Macros</h3>
+                    <p>Select a bundled DevSecOps runbook, edit its <code>{{variable}}</code> parameter, and preview `# mode: exec` self-deleting execution.</p>
+                  </div>
+                </div>
+                <div class="stage-controls">
+                  <button type="button" class="stage-btn active" data-runbook="k8s">k8s-pod-triage.sh</button>
+                  <button type="button" class="stage-btn" data-runbook="tls">tls-cert-expiry.sh</button>
+                  <button type="button" class="stage-btn" data-runbook="disk">docker-disk-audit.sh</button>
+                </div>
+                <div class="stage-controls">
+                  <label class="ctrl-label" for="runbook-var-input">{{target}} =</label>
+                  <input id="runbook-var-input" class="stage-input" type="text" value="payments">
+                  <button type="button" class="stage-btn active" id="runbook-exec-btn">Preview Exec</button>
+                </div>
+                <div class="stage-terminal">
+                  <pre class="stage-pre" id="runbook-demo-pre"># mode: exec (streams via 0600 self-deleting temp runner)
+kubectl get pods -n payments --field-selector=status.phase!=Running
+# Wait-free macro playback skips secret prompts &amp; fills placeholders cleanly.</pre>
+                </div>
+              </div>
+
+              <!-- 9. SSH Hygiene, Audit & Workstation Lock -->
+              <div class="feature-pane" data-feature-pane="audit">
+                <div class="stage-header">
+                  <div>
+                    <h3>SSH Hygiene, Redacted Audit Viewer &amp; Cockpit Lock</h3>
+                    <p>Filter pre-redacted <code>PROD</code> transcripts or click <strong>Lock Cockpit</strong> to test clipboard clearing and blur-overlay protection.</p>
+                  </div>
+                </div>
+                <div class="stage-controls">
+                  <input id="audit-filter-input" class="stage-input" type="text" placeholder="Filter audit log (e.g. kubectl, REDACTED, ed25519)...">
+                  <button type="button" class="stage-btn danger-btn" id="audit-lock-btn">Lock Cockpit (Ctrl+Alt+L)</button>
+                </div>
+                <div class="audit-stage-wrap">
+                  <div class="stage-terminal" id="audit-demo-terminal">
+                    <pre class="stage-pre" id="audit-demo-pre">2026-12-05T21:14:02Z [PROD] ssh key ed25519 SHA256:9xKp...verified
+2026-12-05T21:14:19Z [PROD] export TOKEN=[REDACTED:BEARER_TOKEN]
+2026-12-05T21:14:44Z [PROD] kubectl rollout status deploy/api-gateway (exit 0)
+2026-12-05T21:15:08Z [SHA-256] Incident bundle integrity digest ready</pre>
+                  </div>
+                  <div class="stage-lock-overlay" id="audit-lock-overlay" hidden>
+                    <strong>AlphaGateTerm Workstation Locked</strong>
+                    <span>OS Clipboard Wiped &middot; Sessions still running securely in background</span>
+                    <button type="button" class="stage-btn active" id="audit-unlock-btn">Unlock Preview</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -474,7 +734,7 @@ Fuses (read back post-build):
         <div class="faq-list">
           <details open>
             <summary>Is AlphaGateTerm completely free?</summary>
-            <p>Yes. AlphaGateTerm is released under the permissive MIT License with all Pro cockpit, Vault, Fleet, Runbook, and Security features enabled out of the box with no paid tiers or telemetry.</p>
+            <p>Yes. AlphaGateTerm is 100% free to download and use with all Pro cockpit, Vault, Fleet, Runbook, and Security features unlocked out of the box, with no paid tiers, subscriptions, or telemetry. Source code is private; installers are distributed free of charge.</p>
           </details>
           <details>
             <summary>Why does Windows SmartScreen or macOS Gatekeeper warn on launch?</summary>
@@ -618,7 +878,7 @@ Fuses (read back post-build):
         <img src="assets/logo.svg" alt="" width="24" height="24">
         <div>
           <strong>AlphaGateTerm</strong>
-          <div class="t-muted">Created by <a href="#creator">Abdulrahman A. Muhammad</a> (AlphaGate) &middot; MIT License &middot; Built on <a href="https://github.com/electerm/electerm" target="_blank" rel="noopener">electerm</a></div>
+          <div class="t-muted">Created by <a href="#creator">Abdulrahman A. Muhammad</a> (AlphaGate) &middot; Free Forever &middot; Built on <a href="https://github.com/electerm/electerm" target="_blank" rel="noopener">electerm</a> (MIT)</div>
         </div>
       </div>
 
