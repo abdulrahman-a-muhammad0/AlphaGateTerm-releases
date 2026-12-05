@@ -72,7 +72,19 @@ Per-user data is stored outside the program install folder (`%APPDATA%\AlphaGate
 
 ---
 
+## Creator
+
+**Abdulrahman A. Muhammad** — DevOps & Cloud Engineer · Tech Educator at MrAlphaHub
+
+- LinkedIn: [linkedin.com/in/Abdulrahman-A-Muhammad](https://www.linkedin.com/in/Abdulrahman-A-Muhammad)
+- GitHub: [github.com/abdulrahman-a-muhammad0](https://github.com/abdulrahman-a-muhammad0)
+- Blog (MrAlphaHub): [abdulrahmanalpha.hashnode.dev](https://abdulrahmanalpha.hashnode.dev)
+- X / Twitter: [twitter.com/AbdurahmanAlpha](https://twitter.com/AbdurahmanAlpha)
+- Email: [abdulrahman.a.muhammad00@gmail.com](mailto:abdulrahman.a.muhammad00@gmail.com)
+
+---
+
 ## License & Attribution
 
 Released under the **MIT License**.
-Copyright (c) 2026 AlphaGate. Built on upstream [electerm](https://github.com/electerm/electerm) (Copyright (c) since 2017 ZHAO Xudong, MIT License).
+Copyright (c) 2026 Abdulrahman A. Muhammad (AlphaGate). Built on upstream [electerm](https://github.com/electerm/electerm) (Copyright (c) since 2017 ZHAO Xudong, MIT License).
