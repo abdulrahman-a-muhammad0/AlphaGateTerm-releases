@@ -10,9 +10,9 @@
 
   let currentTag = FALLBACK_TAG
   let activeFiles = {
-    win: `AlphaGate-1.0.0-win-x64-installer.exe`,
-    mac: `AlphaGate-1.0.0-mac-arm64.dmg`,
-    linux: `AlphaGate-1.0.0-linux-x86_64.AppImage`
+    win: `AlphaGateTerm-1.0.0-win-x64-installer.exe`,
+    mac: `AlphaGateTerm-1.0.0-mac-arm64.dmg`,
+    linux: `AlphaGateTerm-1.0.0-linux-x86_64.AppImage`
   }
   let currentVerifyTab = detectOS() === 'mac' ? 'mac' : detectOS() === 'linux' ? 'linux' : 'win'
 
@@ -115,7 +115,7 @@
     let winAsset = { name: activeFiles.win, url: `${fallbackBase}/${activeFiles.win}`, size: '' }
     let macAsset = { name: activeFiles.mac, url: `${fallbackBase}/${activeFiles.mac}`, size: '' }
     let appImageAsset = { name: activeFiles.linux, url: `${fallbackBase}/${activeFiles.linux}`, size: '' }
-    let debAsset = { name: 'AlphaGate-1.0.0-linux-amd64.deb', url: `${fallbackBase}/AlphaGate-1.0.0-linux-amd64.deb`, size: '' }
+    let debAsset = { name: 'AlphaGateTerm-1.0.0-linux-amd64.deb', url: `${fallbackBase}/AlphaGateTerm-1.0.0-linux-amd64.deb`, size: '' }
     let sumsUrl = `https://github.com/${REPO}/releases/latest/download/SHA256SUMS.txt`
 
     try {

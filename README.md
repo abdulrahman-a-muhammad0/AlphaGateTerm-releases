@@ -31,14 +31,14 @@ Compare the downloaded installer against `SHA256SUMS.txt` from the release page:
 
 **Windows (PowerShell):**
 ```powershell
-Get-FileHash .\AlphaGate-1.0.0-win-x64-installer.exe -Algorithm SHA256
+Get-FileHash .\AlphaGateTerm-1.0.0-win-x64-installer.exe -Algorithm SHA256
 ```
 
 **Linux / macOS:**
 ```bash
 sha256sum -c SHA256SUMS.txt --ignore-missing
 # or on macOS:
-shasum -a 256 AlphaGate-*.dmg
+shasum -a 256 AlphaGateTerm-*.dmg
 ```
 
 > [!NOTE]
