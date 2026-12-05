@@ -23,6 +23,33 @@ Download the latest installers and `SHA256SUMS.txt` from the [Latest Release](ht
 | **Linux** | `x64` | `.AppImage` / `.deb` | Auto-updates supported |
 | **All** | — | `SHA256SUMS.txt` | Build checksums |
 
+### Install via CLI (SHA-256 Verified)
+
+**Windows (PowerShell):**
+```powershell
+irm https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/install.ps1 | iex
+# Silent install:
+$env:ALPHAGATETERM_SILENT='1'; irm https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/install.ps1 | iex
+```
+
+**Linux / macOS (Apple Silicon):**
+```bash
+curl -fsSL https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/install.sh | bash
+```
+
+**Debian / Ubuntu Direct (`apt`):**
+```bash
+curl -fLO https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/download/v1.0.0/AlphaGateTerm-1.0.0-linux-amd64.deb
+curl -fLO https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/download/v1.0.0/SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt --ignore-missing
+sudo apt-get install -y ./AlphaGateTerm-1.0.0-linux-amd64.deb
+```
+
+**GitHub CLI (`gh`):**
+```bash
+gh release download --repo abdulrahman-a-muhammad0/AlphaGateTerm-releases --pattern "SHA256SUMS.txt" --pattern "*.exe"
+```
+
 ---
 
 ## Verify Checksums

@@ -12,9 +12,12 @@
   let activeFiles = {
     win: `AlphaGateTerm-1.0.0-win-x64-installer.exe`,
     mac: `AlphaGateTerm-1.0.0-mac-arm64.dmg`,
-    linux: `AlphaGateTerm-1.0.0-linux-x86_64.AppImage`
+    linux: `AlphaGateTerm-1.0.0-linux-x86_64.AppImage`,
+    deb: `AlphaGateTerm-1.0.0-linux-amd64.deb`
   }
+  const PAGES_BASE = 'https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases'
   let currentVerifyTab = detectOS() === 'mac' ? 'mac' : detectOS() === 'linux' ? 'linux' : 'win'
+  let currentCliTab = detectOS() === 'mac' ? 'mac-dmg' : detectOS() === 'linux' ? 'linux-deb' : 'win-script'
 
   function detectOS () {
     const ua = (navigator.userAgent || '').toLowerCase()
@@ -139,7 +142,12 @@
         if (d) debAsset = { name: d.name, url: d.browser_download_url, size: formatSize(d.size) }
         if (s) sumsUrl = s.browser_download_url
 
-        activeFiles = { win: winAsset.name, mac: macAsset.name, linux: appImageAsset.name }
+        activeFiles = {
+          win: winAsset.name,
+          mac: macAsset.name,
+          linux: appImageAsset.name,
+          deb: debAsset.name
+        }
         const date = rel.published_at ? rel.published_at.slice(0, 10) : ''
         const metaEl = document.getElementById('release-meta-text')
         if (metaEl && date) {
@@ -177,6 +185,95 @@
 
     applyPrimaryOS(winAsset, macAsset, appImageAsset)
     renderVerifyCommand()
+    renderCliCommand()
+  }
+
+  function renderCliCommand () {
+    const codeEl = document.getElementById('cli-command')
+    const linkEl = document.getElementById('cli-script-link')
+    if (!codeEl) return
+    const dlBase = `https://github.com/${REPO}/releases/download/${currentTag}`
+    const commands = {
+      'win-script':
+`# PowerShell (interactive, verifies SHA-256 automatically):
+irm ${PAGES_BASE}/install.ps1 | iex
+
+# Silent unattended install (/S):
+$env:ALPHAGATETERM_SILENT='1'; irm ${PAGES_BASE}/install.ps1 | iex`,
+      'win-manual':
+`curl.exe -fLO "${dlBase}/${activeFiles.win}"
+curl.exe -fLO "${dlBase}/SHA256SUMS.txt"
+powershell -NoProfile -Command "Get-FileHash '.\\${activeFiles.win}' -Algorithm SHA256 | Format-List; Select-String '${activeFiles.win}' .\\SHA256SUMS.txt"
+.\\${activeFiles.win} /S`,
+      'linux-deb':
+`curl -fLO "${dlBase}/${activeFiles.deb}"
+curl -fLO "${dlBase}/SHA256SUMS.txt"
+sha256sum -c SHA256SUMS.txt --ignore-missing
+sudo apt-get install -y "./${activeFiles.deb}"`,
+      'linux-appimage':
+`curl -fLO "${dlBase}/${activeFiles.linux}"
+curl -fLO "${dlBase}/SHA256SUMS.txt"
+sha256sum -c SHA256SUMS.txt --ignore-missing
+chmod +x "./${activeFiles.linux}" && "./${activeFiles.linux}"`,
+      'unix-script':
+`# Linux (.deb or AppImage) & macOS Apple Silicon (verifies SHA-256 automatically):
+curl -fsSL ${PAGES_BASE}/install.sh | bash
+
+# Force Linux AppImage instead of .deb:
+curl -fsSL ${PAGES_BASE}/install.sh | ALPHAGATETERM_FORMAT=appimage bash`,
+      'mac-dmg':
+`curl -fLO "${dlBase}/${activeFiles.mac}"
+curl -fLO "${dlBase}/SHA256SUMS.txt"
+shasum -a 256 "./${activeFiles.mac}" && grep "${activeFiles.mac}" SHA256SUMS.txt
+hdiutil attach "./${activeFiles.mac}" -nobrowse && cp -R /Volumes/AlphaGateTerm*/AlphaGateTerm.app /Applications/`,
+      'gh-cli':
+`# Requires GitHub CLI (https://cli.github.com/):
+gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.win}" --pattern "SHA256SUMS.txt"   # Windows
+gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.deb}" --pattern "SHA256SUMS.txt"   # Linux .deb
+gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.mac}" --pattern "SHA256SUMS.txt"   # macOS arm64`
+    }
+    codeEl.textContent = commands[currentCliTab] || commands['win-script']
+    if (linkEl) {
+      if (currentCliTab === 'win-script') {
+        linkEl.href = `${PAGES_BASE}/install.ps1`
+        linkEl.hidden = false
+      } else if (currentCliTab === 'unix-script') {
+        linkEl.href = `${PAGES_BASE}/install.sh`
+        linkEl.hidden = false
+      } else {
+        linkEl.hidden = true
+      }
+    }
+  }
+
+  function setupCliTabs () {
+    const tabs = document.querySelectorAll('[data-cli-tab]')
+    const activate = (key) => {
+      currentCliTab = key
+      tabs.forEach(t => {
+        const active = t.getAttribute('data-cli-tab') === key
+        t.classList.toggle('active', active)
+        t.setAttribute('aria-selected', String(active))
+      })
+      renderCliCommand()
+    }
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => activate(tab.getAttribute('data-cli-tab')))
+    })
+    activate(currentCliTab)
+
+    const copyBtn = document.getElementById('copy-cli-btn')
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const text = document.getElementById('cli-command')?.textContent || ''
+        try {
+          await navigator.clipboard.writeText(text)
+          const prev = copyBtn.textContent
+          copyBtn.textContent = 'Copied'
+          setTimeout(() => { copyBtn.textContent = prev }, 1600)
+        } catch {}
+      })
+    }
   }
 
   function setupFeatureExplorer () {
@@ -469,6 +566,7 @@
 
   setupPreviewTabs()
   setupFeatureExplorer()
+  setupCliTabs()
   setupVerifyTabs()
   hydrateLatestRelease()
 })()

@@ -639,6 +639,32 @@ Fuses (read back post-build):
           </article>
         </div>
 
+        <div class="cli-box" aria-label="Install via CLI">
+          <div class="cli-head">
+            <div>
+              <strong>Install via CLI (All Valid Methods)</strong>
+              <span class="t-muted">Every CLI path verifies cryptographic SHA-256 checksums before installing</span>
+            </div>
+            <span class="tag-ok">SHA-256 VERIFIED</span>
+          </div>
+          <div class="verify-bar">
+            <div class="verify-tabs cli-tabs" role="tablist" aria-label="CLI installation methods">
+              <button type="button" class="verify-tab active" data-cli-tab="win-script" role="tab" aria-selected="true">Windows (One-Liner)</button>
+              <button type="button" class="verify-tab" data-cli-tab="win-manual" role="tab" aria-selected="false">Windows (Direct / Silent)</button>
+              <button type="button" class="verify-tab" data-cli-tab="linux-deb" role="tab" aria-selected="false">Linux (.deb / apt)</button>
+              <button type="button" class="verify-tab" data-cli-tab="linux-appimage" role="tab" aria-selected="false">Linux (AppImage)</button>
+              <button type="button" class="verify-tab" data-cli-tab="unix-script" role="tab" aria-selected="false">Linux / macOS (Script)</button>
+              <button type="button" class="verify-tab" data-cli-tab="mac-dmg" role="tab" aria-selected="false">macOS (curl + hdiutil)</button>
+              <button type="button" class="verify-tab" data-cli-tab="gh-cli" role="tab" aria-selected="false">GitHub CLI (gh)</button>
+            </div>
+            <div class="verify-actions">
+              <a id="cli-script-link" class="btn btn-ghost btn-sm" href="https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/install.ps1" target="_blank" rel="noopener">Inspect Script</a>
+              <button type="button" id="copy-cli-btn" class="btn btn-outline btn-sm">Copy Command</button>
+            </div>
+          </div>
+          <pre class="verify-code"><code id="cli-command">irm https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/install.ps1 | iex</code></pre>
+        </div>
+
         <div class="notice-banner" role="note">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           <div>

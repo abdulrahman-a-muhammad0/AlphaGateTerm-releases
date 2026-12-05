@@ -26,6 +26,10 @@ html {
   scroll-behavior: smooth;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -1132,11 +1136,44 @@ code {
 }
 
 /* Verify */
-.verify-box {
+.verify-box, .cli-box {
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
+}
+
+.cli-box {
+  margin-top: 24px;
+}
+
+.cli-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  background: rgba(13, 19, 29, 0.92);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.cli-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cli-head strong {
+  font-size: 0.95rem;
+}
+
+.cli-head span {
+  font-size: 0.82rem;
+}
+
+.cli-tabs {
+  flex-wrap: wrap;
 }
 
 .verify-bar {
