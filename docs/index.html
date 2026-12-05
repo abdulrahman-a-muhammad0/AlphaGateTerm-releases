@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlphaGate — Security-First Terminal Workstation for DevSecOps, Cloud &amp; SRE</title>
+  <meta name="description" content="AlphaGate is a free, open-source, security-hardened SSH, SFTP, RDP, VNC, Serial, and local shell workstation with zero-clipboard vault, PROD guardrails, fleet fan-out, and Electron Fuses.">
+  <meta property="og:title" content="AlphaGate — Security-First Terminal Workstation">
+  <meta property="og:description" content="Environment-aware terminal workstation with DPAPI Vault, OpenBao KV v2, PROD guardrails, Fleet runner, Tunnels, and 27 built-in DevSecOps runbooks.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="AlphaGate Home">
+        <img src="assets/logo.svg" alt="" width="30" height="30">
+        <span class="brand-name">AlphaGate</span>
+        <span class="version-pill" id="nav-version">v1.0.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#security">Security</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#verify">Verify</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases" target="_blank" rel="noopener">Releases</a>
+        <a class="btn btn-primary btn-sm" href="#downloads">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="eyebrow">
+          <span class="dot-live" aria-hidden="true"></span>
+          <span>MIT Licensed &middot; Free Forever &middot; Windows, macOS &amp; Linux</span>
+        </div>
+
+        <h1>The Security-First Terminal Workstation for <span class="text-gradient">DevSecOps, Cloud &amp; SRE</span></h1>
+
+        <p class="hero-sub">
+          Environment-coded SSH tabs, zero-clipboard DPAPI &amp; OpenBao secret injection, live secret masking, production command guardrails, parallel fleet execution, and Electron hardening fuses in one Obsidian cockpit.
+        </p>
+
+        <div class="hero-cta-group">
+          <a id="hero-download-btn" class="btn btn-primary btn-lg" href="#downloads">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="hero-download-label">Download AlphaGate v1.0.0</span>
+          </a>
+          <a class="btn btn-outline btn-lg" href="#downloads">All Platforms</a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest" target="_blank" rel="noopener">Release Notes</a>
+        </div>
+
+        <p id="hero-download-meta" class="hero-meta">Windows x64 Installer &middot; macOS Apple Silicon DMG &middot; Linux AppImage / .deb</p>
+
+        <!-- Interactive 4-Zone Cockpit Preview -->
+        <div class="cockpit-shell" role="region" aria-label="Interactive AlphaGate Cockpit Preview">
+          <div class="cockpit-titlebar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="cockpit-tabs" role="tablist" aria-label="Cockpit view selector">
+              <button type="button" class="cockpit-tab active" data-preview-tab="terminal" role="tab" aria-selected="true">
+                <span class="env-chip env-prod">PROD</span> prod-k8s-eu-01
+              </button>
+              <button type="button" class="cockpit-tab" data-preview-tab="fleet" role="tab" aria-selected="false">
+                <span class="env-chip env-stg">STG</span> Fleet Runner (4 Hosts)
+              </button>
+              <button type="button" class="cockpit-tab" data-preview-tab="vault" role="tab" aria-selected="false">
+                <span class="env-chip env-dev">VAULT</span> Zero-Clipboard Inject
+              </button>
+            </div>
+            <div class="guard-pill">
+              <span class="guard-dot" aria-hidden="true"></span>
+              PRODUCTION &middot; GUARD ON
+            </div>
+          </div>
+
+          <div class="cockpit-body">
+            <aside class="cockpit-rail" aria-hidden="true">
+              <img src="assets/logo.svg" alt="" width="20" height="20">
+              <div class="rail-sep"></div>
+              <span class="rail-icon active">SSH</span>
+              <span class="rail-icon">SCR</span>
+              <span class="rail-icon">VLT</span>
+              <span class="rail-icon">TNL</span>
+              <span class="rail-icon">FLT</span>
+              <span class="rail-icon">K8S</span>
+              <span class="rail-icon">AUD</span>
+            </aside>
+
+            <div class="cockpit-stage">
+              <div class="preview-pane active" data-preview-pane="terminal">
+                <div class="term-output">
+                  <div class="term-line"><span class="t-prompt">ops@prod-k8s-eu-01:~$</span> env | grep -E 'AWS|VAULT'</div>
+                  <div class="term-line">AWS_ACCESS_KEY_ID=<span class="t-masked">[REDACTED AWS KEY]</span></div>
+                  <div class="term-line">VAULT_TOKEN=<span class="t-masked">[REDACTED SECRET]</span></div>
+                  <div class="term-line"><span class="t-prompt">ops@prod-k8s-eu-01:~$</span> kubectl get pods -n payments</div>
+                  <div class="term-line t-ok">NAME &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READY &nbsp;STATUS &nbsp;&nbsp;RESTARTS</div>
+                  <div class="term-line">checkout-api-7f9b8c-k2m9p &nbsp;1/1 &nbsp;&nbsp;&nbsp;Running &nbsp;0</div>
+                  <div class="term-line">ledger-worker-5d4c2-x8q1n &nbsp;1/1 &nbsp;&nbsp;&nbsp;Running &nbsp;0</div>
+                  <div class="guard-banner">
+                    <span class="guard-badge">GUARD INTERCEPT</span>
+                    <span>Typed command matches rule <code>kubectl delete</code> on <strong>PROD</strong>. Type <code>prod-k8s-eu-01</code> to confirm execution.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="preview-pane" data-preview-pane="fleet">
+                <div class="fleet-grid">
+                  <div class="fleet-row">
+                    <span class="env-chip env-prod">PROD</span>
+                    <code>app-eu-01.prod</code>
+                    <span class="t-ok">exit 0 &middot; 118ms</span>
+                    <span class="t-muted">uptime 42d, load 0.34</span>
+                  </div>
+                  <div class="fleet-row">
+                    <span class="env-chip env-prod">PROD</span>
+                    <code>app-eu-02.prod</code>
+                    <span class="t-ok">exit 0 &middot; 124ms</span>
+                    <span class="t-muted">uptime 42d, load 0.29</span>
+                  </div>
+                  <div class="fleet-row">
+                    <span class="env-chip env-stg">STG</span>
+                    <code>app-stg-01.internal</code>
+                    <span class="t-ok">exit 0 &middot; 92ms</span>
+                    <span class="t-muted">uptime 19d, load 0.12</span>
+                  </div>
+                  <div class="fleet-row">
+                    <span class="env-chip env-dev">DEV</span>
+                    <code>sandbox-01.dev</code>
+                    <span class="t-ok">exit 0 &middot; 64ms</span>
+                    <span class="t-muted">SHA-256 report ready (.md)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="preview-pane" data-preview-pane="vault">
+                <div class="vault-preview">
+                  <div class="vault-card-row">
+                    <div>
+                      <strong>prod/db-migration-pass</strong>
+                      <div class="t-muted">OS DPAPI Encrypted &middot; Local Vault</div>
+                    </div>
+                    <span class="vault-action">Inject &rarr; PTY Stdin (0 clipboard writes)</span>
+                  </div>
+                  <div class="vault-card-row">
+                    <div>
+                      <strong>kv/prod/gitlab-deploy-token</strong>
+                      <div class="t-muted">OpenBao KV v2 &middot; Loopback/HTTPS Verified</div>
+                    </div>
+                    <span class="vault-action">Inject &rarr; PTY Stdin (masked in log)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cockpit-telemetry">
+            <span>SSH &middot; ED25519</span>
+            <span>K8S: prod-eu-west</span>
+            <span class="t-accent">MASK: PROD</span>
+            <span>REC: AUDIT REDACTED</span>
+            <span class="t-ok">FUSES: VERIFIED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Strip -->
+    <section class="metrics-strip">
+      <div class="container metrics-grid">
+        <div class="metric-item">
+          <div class="metric-value">10+ Protocols</div>
+          <div class="metric-label">SSH, SFTP, Local PTY, RDP, VNC, Serial, FTP, Telnet, SPICE</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">Zero Clipboard</div>
+          <div class="metric-label">DPAPI Vault &amp; OpenBao KV v2 inject directly into PTY stdin</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">27 Runbooks</div>
+          <div class="metric-label">Built-in DevSecOps, Cloud, SRE &amp; SysOps automation library</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">4 Fuses Verified</div>
+          <div class="metric-label">Signed-off ASAR integrity, cookie encryption &amp; anti-inspect locks</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">WORKSTATION ARCHITECTURE</span>
+          <h2>Built for High-Stakes Infrastructure Operations</h2>
+          <p>Every tool you reach for during an incident lives in one keyboard-driven workspace instead of six disconnected utilities.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="9" y1="12" x2="21" y2="12"/></svg>
+            </div>
+            <h3>4-Zone Cockpit &amp; Follow-SSH SFTP</h3>
+            <p>Auto-tagged <code>PROD</code>, <code>STG</code>, and <code>DEV</code> tabs, split terminal grids (<code>1x1</code>, <code>2x1</code>, <code>2x2</code>), Command Jump (<code>Ctrl+K</code>), and SFTP panels that follow your remote working directory automatically.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Zero-Clipboard Vault &amp; OpenBao</h3>
+            <p>Store secrets encrypted at rest with OS DPAPI/Keychain protection or connect OpenBao / Vault KV v2. Inject credentials straight to PTY stdin with fail-safe lock detection if profiles move across machines.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Production Guard &amp; Live Masking</h3>
+            <p>Intercepts destructive commands (<code>rm -rf</code>, <code>kubectl delete</code>, <code>terraform destroy</code>, custom regexes) on screen and keystrokes, while masking AWS, GitHub, Slack, JWT, and custom patterns live.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>Parallel Fleet Runner &amp; MultiExec</h3>
+            <p>Fan out commands concurrently across multiple SSH targets with redacted output matrices and SHA-256 Markdown reports, or broadcast live keystrokes with a <code>PROD</code> safety interlock.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Global SSH Tunnels &amp; NetTools</h3>
+            <p>Inspect and control every Local (<code>-L</code>), Remote (<code>-R</code>), and SOCKS (<code>-D</code>) forward in one console. Run capped TCP port scans, DNS lookups, ping, traceroute, and NIC diagnostics with zero shell injection.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </div>
+            <h3>Cloud HUD, Runbooks &amp; Safe Macros</h3>
+            <p>Switch <code>KUBECONFIG</code> contexts, run 27 bundled runbooks with self-deleting temp execution, record macros that skip secret prompts and prompt for custom placeholders on replay, and audit sessions safely.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Hardening -->
+    <section id="security" class="section section-alt">
+      <div class="container split-section">
+        <div>
+          <span class="section-kicker">DEFENSE IN DEPTH</span>
+          <h2>Hardened From the Binary to the Scrollback Buffer</h2>
+          <p class="section-lead">
+            AlphaGate treats terminal workstations as privileged operational infrastructure. Every build passes CI security regression checks and Electron Fuse verification before release.
+          </p>
+
+          <ul class="check-list">
+            <li>
+              <strong>Verified Electron Fuses:</strong> <code>OnlyLoadAppFromAsar</code>, <code>EnableEmbeddedAsarIntegrityValidation</code>, <code>EnableCookieEncryption</code>, and <code>EnableNodeCliInspectArguments = Disabled</code> enforced on Windows, macOS, and Linux builds.
+            </li>
+            <li>
+              <strong>Multi-Chunk Key &amp; Log Redaction:</strong> Session audit logs strip PEM, PGP, and PuTTY <code>.ppk</code> private keys even when split across arbitrary stream chunks or byte-by-byte writes.
+            </li>
+            <li>
+              <strong>Prompt-Aware Macro Recording:</strong> Known password prompts match strictly at line end, unknown prompts hold keystrokes via RTT-adaptive echo detection, and macro stores encrypt at rest.
+            </li>
+            <li>
+              <strong>Isolated Per-User Data Folder:</strong> Keys, SSH config, scripts, and encrypted stores live under <code>%APPDATA%\AlphaGate</code> (surviving app updates and uninstalls cleanly).
+            </li>
+          </ul>
+        </div>
+
+        <div class="security-panel">
+          <div class="panel-header">
+            <span>Per-User Data &amp; Hardening Manifest</span>
+            <span class="tag-ok">VERIFIED IN CI</span>
+          </div>
+          <pre class="code-block"><code>%APPDATA%\AlphaGate\
+├── home\.ssh\config      # Isolated OpenSSH host rules
+├── Keys\                 # Drop private keys -&gt; auto-profiles
+├── Scripts\              # Personal runbooks + 27 built-in
+├── vault-secrets.enc     # OS DPAPI atomic 0600 store
+├── vault-openbao.enc     # OpenBao token &amp; endpoint config
+└── ai-seed.enc           # Auto-encrypted AI seed config
+
+Fuses (read back post-build):
+  OnlyLoadAppFromAsar:                  Enabled
+  EnableEmbeddedAsarIntegrityValidation:Enabled
+  EnableCookieEncryption:               Enabled
+  EnableNodeCliInspectArguments:        Disabled</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <section id="downloads" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">INSTALLERS</span>
+          <h2>Download AlphaGate <span id="release-version-heading">v1.0.0</span></h2>
+          <p id="release-meta-text">Official installer builds with automatic updates (Windows &amp; Linux) and SHA-256 checksums.</p>
+        </div>
+
+        <div class="download-grid">
+          <article class="download-card" id="card-win">
+            <div class="dl-head">
+              <h3>Windows</h3>
+              <span class="dl-arch">x64 &middot; NSIS</span>
+            </div>
+            <p>Full installer with isolated <code>%APPDATA%\AlphaGate</code> storage, ConPTY runtime, and background auto-updates.</p>
+            <div class="dl-meta" id="meta-win">AlphaGate-1.0.0-win-x64-installer.exe</div>
+            <a id="dl-win" class="btn btn-primary btn-block" href="https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/download/v1.0.0/AlphaGate-1.0.0-win-x64-installer.exe">
+              Download Windows Installer
+            </a>
+          </article>
+
+          <article class="download-card" id="card-mac">
+            <div class="dl-head">
+              <h3>macOS</h3>
+              <span class="dl-arch">Apple Silicon &middot; arm64</span>
+            </div>
+            <p>Universal-UI disk image (<code>.dmg</code>) with Keychain-backed vault and automatic update notifications.</p>
+            <div class="dl-meta" id="meta-mac">AlphaGate-1.0.0-mac-arm64.dmg</div>
+            <a id="dl-mac" class="btn btn-outline btn-block" href="https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/download/v1.0.0/AlphaGate-1.0.0-mac-arm64.dmg">
+              Download macOS DMG
+            </a>
+          </article>
+
+          <article class="download-card" id="card-linux">
+            <div class="dl-head">
+              <h3>Linux</h3>
+              <span class="dl-arch">x64 &middot; AppImage &amp; .deb</span>
+            </div>
+            <p>Portable-run AppImage (with auto-updates) and Debian/Ubuntu <code>.deb</code> package.</p>
+            <div class="dl-meta" id="meta-linux">AppImage &amp; amd64 .deb</div>
+            <div class="dl-dual">
+              <a id="dl-linux-appimage" class="btn btn-outline" href="https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/download/v1.0.0/AlphaGate-1.0.0-linux-x86_64.AppImage">
+                AppImage
+              </a>
+              <a id="dl-linux-deb" class="btn btn-outline" href="https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/download/v1.0.0/AlphaGate-1.0.0-linux-amd64.deb">
+                .deb Package
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="notice-banner" role="note">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div>
+            <strong>Unsigned Release Notice:</strong> Current v1 installers are unsigned. On first launch, Windows SmartScreen may show <em>Unknown publisher</em> (click <strong>More info &rarr; Run anyway</strong>) and macOS Gatekeeper may require right-click &rarr; <strong>Open</strong>. Always verify your download against <a id="dl-sums-inline" href="https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a> before running.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checksum Verification -->
+    <section id="verify" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">SUPPLY CHAIN VERIFICATION</span>
+          <h2>Verify Your Installer Before First Launch</h2>
+          <p>Every CI release publishes cryptographic SHA-256 digests in <code>SHA256SUMS.txt</code> alongside the binaries.</p>
+        </div>
+
+        <div class="verify-box">
+          <div class="verify-bar">
+            <div class="verify-tabs" role="tablist" aria-label="Operating system verification commands">
+              <button type="button" class="verify-tab active" data-verify-tab="win" role="tab" aria-selected="true">Windows PowerShell</button>
+              <button type="button" class="verify-tab" data-verify-tab="linux" role="tab" aria-selected="false">Linux</button>
+              <button type="button" class="verify-tab" data-verify-tab="mac" role="tab" aria-selected="false">macOS</button>
+            </div>
+            <div class="verify-actions">
+              <a id="dl-sums-btn" class="btn btn-ghost btn-sm" href="https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">View SHA256SUMS.txt</a>
+              <button type="button" id="copy-verify-btn" class="btn btn-outline btn-sm">Copy Command</button>
+            </div>
+          </div>
+
+          <pre class="verify-code"><code id="verify-command">Get-FileHash .\AlphaGate-1.0.0-win-x64-installer.exe -Algorithm SHA256
+# Compare output against SHA256SUMS.txt from the release page</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Start & Shortcuts -->
+    <section id="quickstart" class="section">
+      <div class="container split-section">
+        <div>
+          <span class="section-kicker">ONBOARDING</span>
+          <h2>Up and Running in 60 Seconds</h2>
+          <ol class="steps-list">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <strong>Install AlphaGate</strong>
+                <p>Run the installer for your OS. First launch initializes an isolated <code>home\.ssh\config</code>, <code>Keys\</code>, and <code>Scripts\</code> folder under your user profile.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <strong>Drop Your SSH Keys (Optional)</strong>
+                <p>Click <strong>Open Keys folder</strong> from Command Palette (<code>Ctrl+Shift+P</code>) and drop private keys in — AlphaGate generates ready-to-connect profiles automatically.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <strong>Load Your Secrets Into Vault</strong>
+                <p>Press <code>Ctrl+Alt+V</code> to store tokens or link OpenBao, then connect with <code>Ctrl+K</code> with automatic <code>PROD</code> safety guardrails enabled.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="shortcuts-card">
+          <h3>Essential Cockpit Shortcuts</h3>
+          <div class="shortcut-list">
+            <div class="shortcut-row"><span>Command Palette</span><kbd>Ctrl+Shift+P</kbd></div>
+            <div class="shortcut-row"><span>Quick Connect / Host Jump</span><kbd>Ctrl+K</kbd></div>
+            <div class="shortcut-row"><span>Zero-Clipboard Secret Vault</span><kbd>Ctrl+Alt+V</kbd></div>
+            <div class="shortcut-row"><span>Global SSH Tunnels</span><kbd>Ctrl+Alt+T</kbd></div>
+            <div class="shortcut-row"><span>Parallel Fleet Runner</span><kbd>Ctrl+Alt+E</kbd></div>
+            <div class="shortcut-row"><span>Cloud &amp; Kubernetes HUD</span><kbd>Ctrl+Alt+K</kbd></div>
+            <div class="shortcut-row"><span>Network Diagnostics</span><kbd>Ctrl+Alt+N</kbd></div>
+            <div class="shortcut-row"><span>Lock Cockpit &amp; Wipe Clipboard</span><kbd>Ctrl+Alt+L</kbd></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="section-kicker">QUESTIONS</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Is AlphaGate completely free?</summary>
+            <p>Yes. AlphaGate is released under the permissive MIT License with all Pro cockpit, Vault, Fleet, Runbook, and Security features enabled out of the box with no paid tiers or telemetry.</p>
+          </details>
+          <details>
+            <summary>Why does Windows SmartScreen or macOS Gatekeeper warn on launch?</summary>
+            <p>Current builds are not yet signed with a commercial code-signing certificate. Until code signing is added, verify the installer hash against <code>SHA256SUMS.txt</code> from GitHub Releases before clicking <strong>More info &rarr; Run anyway</strong> on Windows (or right-click &rarr; <strong>Open</strong> on macOS).</p>
+          </details>
+          <details>
+            <summary>Where are my SSH keys, vault secrets, and scripts stored?</summary>
+            <p>All user data is kept outside the application install directory (under <code>%APPDATA%\AlphaGate</code> on Windows), so auto-updates and uninstalls never delete your SSH config, keys, scripts, or encrypted vault files.</p>
+          </details>
+          <details>
+            <summary>How do automatic updates work?</summary>
+            <p>Packaged builds check the public <code>AlphaGateTerm-releases</code> feed via <code>electron-updater</code> on launch and every 6 hours. Windows NSIS and Linux AppImage install downloaded updates on quit; unsigned macOS builds notify you cleanly with a release link.</p>
+          </details>
+          <details>
+            <summary>What is AlphaGate built on?</summary>
+            <p>AlphaGate builds on top of the MIT-licensed <a href="https://github.com/electerm/electerm" target="_blank" rel="noopener">electerm</a> terminal/SFTP core, extending it with an Obsidian operator cockpit, DevSecOps guardrails, DPAPI/OpenBao zero-clipboard secret injection, and hardened build pipelines.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" width="24" height="24">
+        <div>
+          <strong>AlphaGate</strong>
+          <div class="t-muted">MIT License &middot; Built on <a href="https://github.com/electerm/electerm" target="_blank" rel="noopener">electerm</a></div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases" target="_blank" rel="noopener">All Releases</a>
+        <a href="https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
+        <a href="https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/issues" target="_blank" rel="noopener">Report Issue</a>
+        <a href="#top">Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

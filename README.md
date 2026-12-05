@@ -2,6 +2,8 @@
 
 **DevSecOps, Cloud, and SysOps Terminal Workstation**
 
+**Website:** https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/
+
 [![Latest Release](https://img.shields.io/github/v/release/abdulrahman-a-muhammad0/AlphaGateTerm-releases?style=flat-square&color=10b981)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-0ea5e9?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
