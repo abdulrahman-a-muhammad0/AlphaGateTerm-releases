@@ -1,4 +1,4 @@
-# AlphaGate
+# AlphaGateTerm
 
 **DevSecOps, Cloud, and SysOps Terminal Workstation**
 
@@ -8,7 +8,7 @@
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-0ea5e9?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
 
-AlphaGate is a security-hardened, environment-aware SSH, SFTP, RDP, VNC, Serial, and local shell workstation built for infrastructure operators and DevSecOps engineers. Every installer ships with Electron hardening fuses verified at build time and automatic update support.
+AlphaGateTerm is a security-hardened, environment-aware SSH, SFTP, RDP, VNC, Serial, and local shell workstation built for infrastructure operators and DevSecOps engineers. Every installer ships with Electron hardening fuses verified at build time and automatic update support.
 
 ---
 
