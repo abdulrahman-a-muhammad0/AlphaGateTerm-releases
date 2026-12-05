@@ -445,6 +445,7 @@ code {
 .t-prompt { color: var(--cyan); font-weight: 600; }
 .t-masked { color: var(--amber); background: rgba(255, 176, 32, 0.12); padding: 1px 5px; border-radius: 4px; }
 .t-ok { color: #34d399; }
+.t-danger { color: #f87171; }
 .t-accent { color: var(--cyan); }
 .t-muted { color: var(--muted); }
 
@@ -675,34 +676,49 @@ code {
 .feature-stage {
   position: sticky;
   top: 86px;
-  background: var(--surface-2);
+  background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(43, 212, 200, 0.08);
 }
 
-.stage-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  background: #0d131d;
-  border-bottom: 1px solid var(--border);
+.stage-cockpit-body {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  min-height: 360px;
 }
 
-.stage-title {
+button.rail-icon {
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+button.rail-icon:hover {
+  color: var(--text);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+button.rail-icon.active {
+  color: var(--cyan);
+  background: rgba(14, 159, 142, 0.18);
+  border-color: rgba(43, 212, 200, 0.28);
+}
+
+.stage-screen {
+  padding: 14px 16px;
+  background: #06090e;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 0.82rem;
 }
 
 .stage-body {
-  padding: 24px;
+  padding: 20px;
+  min-width: 0;
 }
 
 .feature-pane {
@@ -1648,7 +1664,7 @@ details p {
   .bento-grid, .download-grid, .metrics-grid, .channel-grid, .stage-grid-2 {
     grid-template-columns: 1fr;
   }
-  .cockpit-body {
+  .cockpit-body, .stage-cockpit-body {
     grid-template-columns: 1fr;
   }
   .cockpit-rail {

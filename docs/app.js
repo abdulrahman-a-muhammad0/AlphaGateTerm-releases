@@ -278,45 +278,72 @@ gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.mac}" 
 
   function setupFeatureExplorer () {
     const items = document.querySelectorAll('[data-feature]')
+    const railItems = document.querySelectorAll('[data-rail-feature]')
     const panes = document.querySelectorAll('[data-feature-pane]')
-    const stageTitle = document.getElementById('feature-stage-title')
-    const titles = {
-      cockpit: 'Obsidian Cockpit & PROD Guard',
-      vault: 'Zero-Clipboard Vault & OpenBao',
-      masking: 'Live Secret Masking & Redaction',
-      fleet: 'Parallel Fleet Runner & MultiExec',
-      tunnels: 'Global SSH Tunnel Manager',
-      cloud: 'Cloud & Kubernetes Context HUD',
-      nettools: 'Built-In Network Diagnostics',
-      runbooks: '27 Built-In Runbooks & Safe Macros',
-      audit: 'SSH Hygiene, Audit & Cockpit Lock'
+    const stageChip = document.getElementById('stage-tab-chip')
+    const stageLabel = document.getElementById('stage-tab-label')
+    const statusPill = document.getElementById('stage-status-pill')
+    const statusText = document.getElementById('stage-status-text')
+
+    const tabMeta = {
+      cockpit: { chip: 'PROD', cls: 'env-prod', label: 'prod-k8s-eu-01 · Cockpit', pill: 'PRODUCTION · GUARD ON', ok: false },
+      vault: { chip: 'VAULT', cls: 'env-dev', label: 'Zero-Clipboard Secret Store', pill: 'DPAPI + OPENBAO · READY', ok: true },
+      masking: { chip: 'PROD', cls: 'env-prod', label: 'Live Stream Secret Masking', pill: 'MASK POLICY · ACTIVE', ok: true },
+      fleet: { chip: 'STG', cls: 'env-stg', label: 'Fleet Runner (Multi-Host)', pill: 'PARALLEL RUNNER · READY', ok: false },
+      tunnels: { chip: 'SSH', cls: 'env-dev', label: 'Global Port-Forward Manager', pill: '2 TUNNELS ACTIVE', ok: true },
+      cloud: { chip: 'K8S', cls: 'env-dev', label: 'Cloud & Kubernetes Context HUD', pill: 'KUBECONFIG · SYNCED', ok: true },
+      nettools: { chip: 'NET', cls: 'env-dev', label: 'Network & SysOps Diagnostics', pill: 'ZERO SHELL INJECTION', ok: true },
+      runbooks: { chip: 'SCR', cls: 'env-dev', label: '27 Runbooks & Safe Macros', pill: '# MODE: EXEC SANDBOX', ok: true },
+      audit: { chip: 'AUD', cls: 'env-prod', label: 'Audit Logs & Cockpit Lock', pill: 'SHA-256 REDACTED LOGS', ok: true }
+    }
+
+    function activateFeature (key) {
+      items.forEach(i => {
+        const active = i.getAttribute('data-feature') === key
+        i.classList.toggle('active', active)
+        i.setAttribute('aria-selected', String(active))
+      })
+      railItems.forEach(r => {
+        r.classList.toggle('active', r.getAttribute('data-rail-feature') === key)
+      })
+      panes.forEach(p => {
+        p.classList.toggle('active', p.getAttribute('data-feature-pane') === key)
+      })
+      const meta = tabMeta[key]
+      if (meta) {
+        if (stageChip) {
+          stageChip.textContent = meta.chip
+          stageChip.className = `env-chip ${meta.cls}`
+        }
+        if (stageLabel) stageLabel.textContent = meta.label
+        if (statusText) statusText.textContent = meta.pill
+        if (statusPill) {
+          statusPill.style.borderColor = meta.ok ? 'rgba(43, 212, 200, 0.35)' : ''
+          statusPill.style.background = meta.ok ? 'rgba(14, 159, 142, 0.14)' : ''
+          statusPill.style.color = meta.ok ? '#2bd4c8' : ''
+          const dot = statusPill.querySelector('.guard-dot')
+          if (dot) dot.style.background = meta.ok ? '#10b981' : ''
+        }
+      }
     }
 
     items.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-feature')
-        items.forEach(i => {
-          const active = i === btn
-          i.classList.toggle('active', active)
-          i.setAttribute('aria-selected', String(active))
-        })
-        panes.forEach(p => {
-          p.classList.toggle('active', p.getAttribute('data-feature-pane') === key)
-        })
-        if (stageTitle && titles[key]) {
-          stageTitle.textContent = `Interactive Preview · ${titles[key]}`
-        }
-      })
+      btn.addEventListener('click', () => activateFeature(btn.getAttribute('data-feature')))
+    })
+    railItems.forEach(btn => {
+      btn.addEventListener('click', () => activateFeature(btn.getAttribute('data-rail-feature')))
     })
 
     // 1. Cockpit & PROD Guard
     let currentEnv = 'prod'
-    let lastCmd = ''
+    let lastCmd = 'kubectl get pods -n payments'
     const envBtns = document.querySelectorAll('[data-cockpit-env]')
     const cmdBtns = document.querySelectorAll('[data-cockpit-cmd]')
     const promptEl = document.getElementById('cockpit-demo-prompt')
     const cmdOutEl = document.getElementById('cockpit-demo-cmd')
-    const resOutEl = document.getElementById('cockpit-demo-result')
+    const linesOutEl = document.getElementById('cockpit-demo-lines')
+    const guardBox = document.getElementById('cockpit-demo-guard')
+    const guardText = document.getElementById('cockpit-demo-guard-text')
     const envPrompts = {
       prod: 'ops@prod-k8s-eu-01:~$',
       stg: 'ops@stg-api-02:~$',
@@ -324,20 +351,23 @@ gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.mac}" 
     }
 
     function runCockpitDemo (cmd) {
-      if (!promptEl || !cmdOutEl || !resOutEl) return
+      if (!promptEl || !cmdOutEl || !linesOutEl || !guardBox || !guardText) return
       promptEl.textContent = envPrompts[currentEnv]
-      cmdOutEl.textContent = cmd || 'Select a command above to simulate execution...'
-      if (!cmd) return
+      cmdOutEl.textContent = cmd
       const isDanger = /terraform destroy|rm -rf/.test(cmd)
       if (currentEnv === 'prod' && isDanger) {
-        resOutEl.className = 'term-line t-danger'
-        resOutEl.textContent = `[PROD SAFETY GUARD] Blocked "${cmd}" on PROD session. Explicit confirmation required.`
+        linesOutEl.innerHTML = `<div class="term-line t-muted">Command held before PTY transmission &middot; screen buffer &amp; keystroke scanner matched rule.</div>`
+        guardBox.hidden = false
+        guardText.innerHTML = `Typed command <code>${cmd}</code> triggers <strong>PROD</strong> safety lock. Type hostname <code>prod-k8s-eu-01</code> to confirm.`
       } else if (isDanger) {
-        resOutEl.className = 'term-line t-muted'
-        resOutEl.textContent = `[${currentEnv.toUpperCase()}] Executed cleanly (exit 0). Guardrails reserve hard pause for PROD tabs.`
+        guardBox.hidden = true
+        linesOutEl.innerHTML = `<div class="term-line t-muted">[${currentEnv.toUpperCase()}] Executed cleanly (exit 0). Hard confirmation lock only triggers on PROD sessions.</div>`
       } else {
-        resOutEl.className = 'term-line t-ok'
-        resOutEl.textContent = `[${currentEnv.toUpperCase()}] NAME: api-gateway-7f8d READY: 1/1 STATUS: Running (exit 0 · 28ms)`
+        guardBox.hidden = true
+        linesOutEl.innerHTML =
+          `<div class="term-line t-ok">NAME &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READY &nbsp;STATUS &nbsp;&nbsp;RESTARTS</div>` +
+          `<div class="term-line">checkout-api-7f9b8c-k2m9p &nbsp;1/1 &nbsp;&nbsp;&nbsp;Running &nbsp;0</div>` +
+          `<div class="term-line">ledger-worker-5d4c2-x8q1n &nbsp;1/1 &nbsp;&nbsp;&nbsp;Running &nbsp;0</div>`
       }
     }
 
@@ -373,7 +403,7 @@ gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.mac}" 
             vaultMeta2.textContent = 'OpenBao KV v2 · Namespace prod-ops'
           } else {
             vaultMeta1.textContent = 'OS DPAPI · vault-secrets.enc (0600)'
-            vaultMeta2.textContent = 'OS DPAPI · Auto-wipe clipboard disabled'
+            vaultMeta2.textContent = 'OS DPAPI · Never touches OS clipboard'
           }
         }
       })
@@ -382,34 +412,42 @@ gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.mac}" 
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-vault-inject')
         if (vaultStatus) {
-          vaultStatus.textContent = `[injected "${key}" via PTY stdin · masked in log]`
+          vaultStatus.textContent = `[INJECTED "${key}" -> PTY STDIN]`
         }
         if (clipState) {
-          clipState.textContent = 'OS Clipboard: UNTOUCHED (0 bytes written)'
+          clipState.textContent = 'CLIPBOARD: 0 BYTES WRITTEN'
         }
       })
     })
 
     // 3. Live Secret Masking
     const maskBtns = document.querySelectorAll('[data-mask-mode]')
-    const maskPre = document.getElementById('mask-demo-pre')
+    const maskAws = document.getElementById('mask-val-aws')
+    const maskJwt = document.getElementById('mask-val-jwt')
+    const maskPem = document.getElementById('mask-val-pem')
     const maskNote = document.getElementById('mask-demo-note')
-    const maskedText = `AWS_ACCESS_KEY_ID=[REDACTED:AWS_KEY]\nAuthorization: Bearer [REDACTED:JWT_TOKEN]\n-----BEGIN OPENSSH PRIVATE KEY-----\n[REDACTED:PRIVATE_KEY_BLOCK]\n-----END OPENSSH PRIVATE KEY-----`
-    const rawText = `AWS_ACCESS_KEY_ID=AKIAEXAMPLE948271625\nAuthorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.demo.sig\n-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAACm5vbmU...\n-----END OPENSSH PRIVATE KEY-----`
+    const telMask = document.getElementById('stage-tel-mask')
 
     maskBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const mode = btn.getAttribute('data-mask-mode')
         maskBtns.forEach(b => b.classList.toggle('active', b === btn))
-        if (maskPre && maskNote) {
+        if (maskAws && maskJwt && maskPem && maskNote) {
           if (mode === 'off') {
-            maskPre.textContent = rawText
-            maskNote.textContent = 'Masking OFF on display (Audit disk logs remain redacted automatically).'
+            maskAws.textContent = 'AKIAEXAMPLE948271625'
+            maskJwt.textContent = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.demo.sig'
+            maskPem.textContent = 'b3BlbnNzaC1rZXktdjEAAAAACm5vbmU...'
+            maskAws.className = maskJwt.className = maskPem.className = 't-danger'
+            maskNote.textContent = 'Display masking OFF (SessionLog disk scrubber remains active).'
           } else {
-            maskPre.textContent = maskedText
-            maskNote.textContent = `MASK=${mode.toUpperCase()} active: screen output masked AND multi-chunk SessionLog scrubber active.`
+            maskAws.textContent = '[REDACTED AWS KEY]'
+            maskJwt.textContent = '[REDACTED JWT TOKEN]'
+            maskPem.textContent = '[REDACTED PRIVATE KEY BLOCK]'
+            maskAws.className = maskJwt.className = maskPem.className = 't-masked'
+            maskNote.textContent = `MASK=${mode.toUpperCase()} active: screen tokens masked live and SessionLog scrubs multi-chunk PEM/PGP/.ppk blocks before writing to disk.`
           }
         }
+        if (telMask) telMask.textContent = `MASK: ${mode.toUpperCase()}`
       })
     })
 
@@ -423,13 +461,14 @@ gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.mac}" 
       fleetBtn.addEventListener('click', () => {
         const checked = [...document.querySelectorAll('[data-fleet-host]:checked')].map(el => el.getAttribute('data-fleet-host'))
         if (!checked.length) {
-          fleetResults.innerHTML = '<div class="stage-row"><span class="t-danger">Select at least one host to fan out command.</span></div>'
+          fleetResults.innerHTML = '<div class="fleet-row"><span class="t-danger">Select at least one host to fan out command.</span></div>'
           return
         }
         const nowSec = String(new Date().getSeconds()).padStart(2, '0')
-        fleetResults.innerHTML = checked.map((h, idx) =>
-          `<div class="stage-row"><code>${h}</code><span class="t-ok">exit 0 &middot; ${24 + idx * 9}ms &middot; SHA-256 report :${nowSec}</span></div>`
-        ).join('')
+        fleetResults.innerHTML = checked.map((h, idx) => {
+          const isStg = h.includes('stg')
+          return `<div class="fleet-row"><span class="env-chip ${isStg ? 'env-stg' : 'env-prod'}">${isStg ? 'STG' : 'PROD'}</span><code>${h}</code><span class="t-ok">exit 0 &middot; ${78 + idx * 14}ms</span><span class="t-muted">SHA-256 report :${nowSec}</span></div>`
+        }).join('')
       })
     }
     if (multiBtn && multiBanner) {
@@ -459,10 +498,11 @@ gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.mac}" 
     const k8sActive = document.getElementById('cloud-k8s-active')
     const awsActive = document.getElementById('cloud-aws-active')
     const chipActive = document.getElementById('cloud-chip-active')
+    const telK8s = document.getElementById('stage-tel-k8s')
     const k8sProfiles = {
-      'prod-eu-central': ['prod-eu-central', 'prod-secops · eu-central-1', 'K8S: prod-eu-central [PROD]'],
-      'stg-us-east': ['stg-us-east', 'stg-platform · us-east-1', 'K8S: stg-us-east [STG]'],
-      'dev-local': ['docker-desktop', 'dev-sandbox · localstack', 'K8S: docker-desktop [DEV]']
+      'prod-eu-central': ['prod-eu-central', 'prod-secops · eu-central-1', 'payments [PROD GUARD]'],
+      'stg-us-east': ['stg-us-east', 'stg-platform · us-east-1', 'staging [STG]'],
+      'dev-local': ['docker-desktop', 'dev-sandbox · localstack', 'default [DEV]']
     }
     k8sBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -473,6 +513,7 @@ gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.mac}" 
           k8sActive.textContent = row[0]
           awsActive.textContent = row[1]
           chipActive.textContent = row[2]
+          if (telK8s) telK8s.textContent = `K8S: ${row[0]}`
         }
       })
     })
@@ -483,7 +524,7 @@ gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.mac}" 
     const netRescan = document.getElementById('net-rescan-btn')
     const netPre = document.getElementById('net-demo-pre')
     const netSnapshots = {
-      ports: (ms) => `TARGET: 10.24.0.12 (DevOps Preset · 64-port cap)\n22/tcp   [OPEN]    ${ms} ms   OpenSSH\n443/tcp  [OPEN]    ${ms + 2} ms   HTTPS Ingress\n5432/tcp [CLOSED]  ${ms - 1} ms   PostgreSQL\n6443/tcp [OPEN]    ${ms + 4} ms   Kubernetes API\n8200/tcp [OPEN]    ${ms + 1} ms   OpenBao API`,
+      ports: (ms) => `22/tcp   [OPEN]    ${ms} ms   OpenSSH\n443/tcp  [OPEN]    ${ms + 2} ms   HTTPS Ingress\n5432/tcp [CLOSED]  ${ms - 1} ms   PostgreSQL\n6443/tcp [OPEN]    ${ms + 4} ms   Kubernetes API\n8200/tcp [OPEN]    ${ms + 1} ms   OpenBao API`,
       dns: () => `QUERY: api.internal.alphagate.local\nA      10.24.0.12   TTL 60\nAAAA   fd00:24::12  TTL 60\nTXT    "v=spf1 -all"\nPTR    prod-api-01.eu-central.internal`,
       nics: () => `eth0    10.24.0.5/24        [LAN/EXT]  MAC 02:42:ac:11:00:05\ntun0    172.18.0.14/16      [VPN]      WireGuard\nlo      127.0.0.1/8         [LOOPBACK]`
     }
@@ -512,14 +553,14 @@ gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.mac}" 
     const rbExec = document.getElementById('runbook-exec-btn')
     const rbPre = document.getElementById('runbook-demo-pre')
     const rbTemplates = {
-      k8s: { def: 'payments', cmd: (v) => `kubectl get pods -n ${v} --field-selector=status.phase!=Running\n# 0 unhealthy pods in ${v} · temp script self-deleted` },
+      k8s: { def: 'payments', cmd: (v) => `kubectl get pods -n ${v} --field-selector=status.phase!=Running\n# 0 unhealthy pods in ${v} · temp runner auto-deleted` },
       tls: { def: 'api.example.com:443', cmd: (v) => `openssl s_client -connect ${v} -servername ${v.split(':')[0]} </dev/null\n# notAfter=2027-03-14T00:00:00Z (VALID 98 days)` },
       disk: { def: '/var/lib/docker', cmd: (v) => `df -h ${v} && docker system df\n# Reclaimable build cache: 4.2 GB (dry-run ready)` }
     }
     function renderRunbook () {
       const tpl = rbTemplates[currentRunbook]
       const val = (rbInput?.value || tpl.def).trim() || tpl.def
-      if (rbPre) rbPre.textContent = `# mode: exec (streams via 0600 self-deleting temp runner)\n${tpl.cmd(val)}`
+      if (rbPre) rbPre.textContent = tpl.cmd(val)
     }
     rbBtns.forEach(btn => {
       btn.addEventListener('click', () => {

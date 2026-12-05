@@ -302,237 +302,234 @@
             </button>
           </div>
 
-          <div class="feature-stage">
-            <div class="stage-bar">
+          <div class="feature-stage" role="region" aria-label="Interactive AlphaGateTerm Capability Mockup">
+            <div class="cockpit-titlebar">
               <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="stage-title" id="feature-stage-title">Interactive Preview · Obsidian Cockpit &amp; PROD Guard</span>
-              <span class="tag-ok">LIVE SANDBOX</span>
+              <div class="cockpit-tabs">
+                <div class="cockpit-tab active">
+                  <span class="env-chip env-prod" id="stage-tab-chip">PROD</span>
+                  <span id="stage-tab-label">prod-k8s-eu-01 &middot; Cockpit</span>
+                </div>
+              </div>
+              <div class="guard-pill" id="stage-status-pill">
+                <span class="guard-dot" aria-hidden="true"></span>
+                <span id="stage-status-text">PRODUCTION &middot; GUARD ON</span>
+              </div>
             </div>
 
-            <div class="stage-body">
-              <!-- 1. Cockpit & PROD Guard -->
-              <div class="feature-pane active" data-feature-pane="cockpit">
-                <div class="stage-header">
-                  <div>
-                    <h3>4-Zone Obsidian Cockpit &amp; PROD Guard</h3>
-                    <p>Switch tab environment and click any command below to test the screen-buffer and keystroke Production Safety Guard.</p>
-                  </div>
-                </div>
-                <div class="stage-controls">
-                  <span class="ctrl-label">Target Tab:</span>
-                  <button type="button" class="stage-btn active" data-cockpit-env="prod">PROD (prod-k8s-eu-01)</button>
-                  <button type="button" class="stage-btn" data-cockpit-env="stg">STG (stg-api-02)</button>
-                  <button type="button" class="stage-btn" data-cockpit-env="dev">DEV (sandbox-01)</button>
-                </div>
-                <div class="stage-controls">
-                  <span class="ctrl-label">Run Command:</span>
-                  <button type="button" class="stage-btn" data-cockpit-cmd="kubectl get pods -n payments">kubectl get pods</button>
-                  <button type="button" class="stage-btn danger-btn" data-cockpit-cmd="terraform destroy -auto-approve">terraform destroy</button>
-                  <button type="button" class="stage-btn danger-btn" data-cockpit-cmd="rm -rf /var/lib/etcd/*">rm -rf /var/lib/etcd/*</button>
-                </div>
-                <div class="stage-terminal" id="cockpit-demo-output">
-                  <div class="term-line"><span class="t-accent" id="cockpit-demo-prompt">ops@prod-k8s-eu-01:~$</span> <span id="cockpit-demo-cmd">Select a command above to simulate execution...</span></div>
-                  <div id="cockpit-demo-result" class="term-line t-muted">Follow-SSH SFTP synced to /etc/kubernetes/manifests &middot; Guard active on PROD tabs.</div>
-                </div>
-              </div>
+            <div class="stage-cockpit-body">
+              <aside class="cockpit-rail" aria-label="Activity Rail">
+                <img src="assets/logo.svg" alt="" width="20" height="20">
+                <div class="rail-sep"></div>
+                <button type="button" class="rail-icon active" data-rail-feature="cockpit" title="Obsidian Cockpit & PROD Guard">SSH</button>
+                <button type="button" class="rail-icon" data-rail-feature="vault" title="Zero-Clipboard Vault & OpenBao">VLT</button>
+                <button type="button" class="rail-icon" data-rail-feature="masking" title="Live Secret Masking">MSK</button>
+                <button type="button" class="rail-icon" data-rail-feature="fleet" title="Parallel Fleet & MultiExec">FLT</button>
+                <button type="button" class="rail-icon" data-rail-feature="tunnels" title="Global SSH Tunnels">TNL</button>
+                <button type="button" class="rail-icon" data-rail-feature="cloud" title="Cloud & Kubernetes HUD">K8S</button>
+                <button type="button" class="rail-icon" data-rail-feature="nettools" title="Built-In Network Diagnostics">NET</button>
+                <button type="button" class="rail-icon" data-rail-feature="runbooks" title="27 Built-In Runbooks & Macros">SCR</button>
+                <button type="button" class="rail-icon" data-rail-feature="audit" title="SSH Hygiene, Audit & Lock">AUD</button>
+              </aside>
 
-              <!-- 2. Zero-Clipboard Vault & OpenBao -->
-              <div class="feature-pane" data-feature-pane="vault">
-                <div class="stage-header">
-                  <div>
-                    <h3>Zero-Clipboard Secret Vault &amp; OpenBao KV v2</h3>
-                    <p>Switch secret stores and click <strong>Inject</strong> to stream credentials directly to PTY stdin while keeping the OS clipboard untouched.</p>
+              <div class="stage-body">
+                <!-- 1. Cockpit & PROD Guard -->
+                <div class="feature-pane active" data-feature-pane="cockpit">
+                  <div class="stage-controls">
+                    <span class="ctrl-label">Env Tab:</span>
+                    <button type="button" class="stage-btn active" data-cockpit-env="prod">PROD (prod-k8s-eu-01)</button>
+                    <button type="button" class="stage-btn" data-cockpit-env="stg">STG (stg-api-02)</button>
+                    <button type="button" class="stage-btn" data-cockpit-env="dev">DEV (sandbox-01)</button>
+                  </div>
+                  <div class="stage-controls">
+                    <span class="ctrl-label">Execute:</span>
+                    <button type="button" class="stage-btn" data-cockpit-cmd="kubectl get pods -n payments">kubectl get pods</button>
+                    <button type="button" class="stage-btn danger-btn" data-cockpit-cmd="terraform destroy -auto-approve">terraform destroy</button>
+                    <button type="button" class="stage-btn danger-btn" data-cockpit-cmd="rm -rf /var/lib/etcd/*">rm -rf /var/lib/etcd/*</button>
+                  </div>
+                  <div class="term-output stage-screen" id="cockpit-demo-output">
+                    <div class="term-line"><span class="t-prompt" id="cockpit-demo-prompt">ops@prod-k8s-eu-01:~$</span> <span id="cockpit-demo-cmd">kubectl get pods -n payments</span></div>
+                    <div id="cockpit-demo-lines">
+                      <div class="term-line t-ok">NAME &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READY &nbsp;STATUS &nbsp;&nbsp;RESTARTS</div>
+                      <div class="term-line">checkout-api-7f9b8c-k2m9p &nbsp;1/1 &nbsp;&nbsp;&nbsp;Running &nbsp;0</div>
+                      <div class="term-line">ledger-worker-5d4c2-x8q1n &nbsp;1/1 &nbsp;&nbsp;&nbsp;Running &nbsp;0</div>
+                    </div>
+                    <div class="guard-banner" id="cockpit-demo-guard" hidden>
+                      <span class="guard-badge">GUARD INTERCEPT</span>
+                      <span id="cockpit-demo-guard-text">Typed command matches danger rule on <strong>PROD</strong>. Confirmation required.</span>
+                    </div>
                   </div>
                 </div>
-                <div class="stage-controls">
-                  <button type="button" class="stage-btn active" data-vault-src="dpapi">Local DPAPI Vault</button>
-                  <button type="button" class="stage-btn" data-vault-src="openbao">OpenBao KV v2</button>
-                  <span class="stage-chip" id="vault-clipboard-state">OS Clipboard: UNTOUCHED (0 bytes)</span>
-                </div>
-                <div class="stage-list" id="vault-demo-list">
-                  <div class="stage-row">
-                    <div><strong>prod/db-migration-pass</strong><div class="t-muted" id="vault-meta-1">OS DPAPI &middot; vault-secrets.enc (0600)</div></div>
-                    <button type="button" class="stage-btn" data-vault-inject="prod/db-migration-pass">Inject &rarr; PTY Stdin</button>
-                  </div>
-                  <div class="stage-row">
-                    <div><strong>prod/deploy-ssh-passphrase</strong><div class="t-muted" id="vault-meta-2">OS DPAPI &middot; Auto-wipe clipboard disabled</div></div>
-                    <button type="button" class="stage-btn" data-vault-inject="prod/deploy-ssh-passphrase">Inject &rarr; PTY Stdin</button>
-                  </div>
-                </div>
-                <div class="stage-terminal" id="vault-demo-log">
-                  <div class="term-line"><span class="t-accent">ssh&gt;</span> Enter passphrase for key &apos;~/.ssh/prod_ed25519&apos;: <span class="t-ok" id="vault-inject-status">[awaiting injection]</span></div>
-                </div>
-              </div>
 
-              <!-- 3. Live Secret Masking & Log Redaction -->
-              <div class="feature-pane" data-feature-pane="masking">
-                <div class="stage-header">
-                  <div>
-                    <h3>Live Terminal Secret Masking &amp; Stream Redaction</h3>
-                    <p>Toggle the footer <code>MASK</code> policy chip below to see how credentials, JWTs, and PEM blocks are protected live on screen and in logs.</p>
+                <!-- 2. Zero-Clipboard Vault & OpenBao -->
+                <div class="feature-pane" data-feature-pane="vault">
+                  <div class="stage-controls">
+                    <button type="button" class="stage-btn active" data-vault-src="dpapi">Local DPAPI Vault</button>
+                    <button type="button" class="stage-btn" data-vault-src="openbao">OpenBao KV v2</button>
+                    <span class="tag-ok" id="vault-clipboard-state">CLIPBOARD: 0 BYTES</span>
+                  </div>
+                  <div class="vault-preview" id="vault-demo-list">
+                    <div class="vault-card-row">
+                      <div>
+                        <strong>prod/db-migration-pass</strong>
+                        <div class="t-muted" id="vault-meta-1">OS DPAPI &middot; vault-secrets.enc (0600)</div>
+                      </div>
+                      <button type="button" class="stage-btn active" data-vault-inject="prod/db-migration-pass">Inject &rarr; PTY Stdin</button>
+                    </div>
+                    <div class="vault-card-row">
+                      <div>
+                        <strong>kv/prod/deploy-ssh-passphrase</strong>
+                        <div class="t-muted" id="vault-meta-2">OS DPAPI &middot; Never touches OS clipboard</div>
+                      </div>
+                      <button type="button" class="stage-btn active" data-vault-inject="kv/prod/deploy-ssh-passphrase">Inject &rarr; PTY Stdin</button>
+                    </div>
+                  </div>
+                  <div class="term-output stage-screen" id="vault-demo-log">
+                    <div class="term-line"><span class="t-prompt">ssh&gt;</span> Enter passphrase for key &apos;~/.ssh/prod_ed25519&apos;: <span class="t-masked" id="vault-inject-status">[AWAITING PTY INJECTION]</span></div>
+                    <div class="term-line t-muted">Audit Transcript: secret bytes stripped prior to disk write &middot; clipboard untouched.</div>
                   </div>
                 </div>
-                <div class="stage-controls">
-                  <span class="ctrl-label">MASK Policy:</span>
-                  <button type="button" class="stage-btn active" data-mask-mode="prod">PROD (Active)</button>
-                  <button type="button" class="stage-btn" data-mask-mode="all">ALL Tabs</button>
-                  <button type="button" class="stage-btn" data-mask-mode="off">OFF (Raw Demo)</button>
-                </div>
-                <div class="stage-terminal">
-                  <pre class="stage-pre" id="mask-demo-pre">AWS_ACCESS_KEY_ID=[REDACTED:AWS_KEY]
-Authorization: Bearer [REDACTED:JWT_TOKEN]
------BEGIN OPENSSH PRIVATE KEY-----
-[REDACTED:PRIVATE_KEY_BLOCK]
------END OPENSSH PRIVATE KEY-----</pre>
-                </div>
-                <div class="stage-note" id="mask-demo-note">Screen output masked AND multi-chunk SessionLog scrubber active for PEM, PGP, and PuTTY .ppk blocks.</div>
-              </div>
 
-              <!-- 4. Parallel Fleet Runner & MultiExec -->
-              <div class="feature-pane" data-feature-pane="fleet">
-                <div class="stage-header">
-                  <div>
-                    <h3>Parallel Fleet Runner &amp; Guarded MultiExec</h3>
-                    <p>Select target hosts and run a parallel check, or arm the live keystroke broadcast banner.</p>
+                <!-- 3. Live Secret Masking & Log Redaction -->
+                <div class="feature-pane" data-feature-pane="masking">
+                  <div class="stage-controls">
+                    <span class="ctrl-label">MASK Chip:</span>
+                    <button type="button" class="stage-btn active" data-mask-mode="prod">PROD (Masked)</button>
+                    <button type="button" class="stage-btn" data-mask-mode="all">ALL Tabs</button>
+                    <button type="button" class="stage-btn" data-mask-mode="off">OFF (Raw Demo)</button>
                   </div>
+                  <div class="term-output stage-screen" id="mask-demo-screen">
+                    <div class="term-line"><span class="t-prompt">ops@prod-k8s-eu-01:~$</span> env | grep -E &apos;AWS|JWT|SSH_KEY&apos;</div>
+                    <div class="term-line">AWS_ACCESS_KEY_ID=<span class="t-masked" id="mask-val-aws">[REDACTED AWS KEY]</span></div>
+                    <div class="term-line">Authorization: Bearer <span class="t-masked" id="mask-val-jwt">[REDACTED JWT TOKEN]</span></div>
+                    <div class="term-line">-----BEGIN OPENSSH PRIVATE KEY-----</div>
+                    <div class="term-line"><span class="t-masked" id="mask-val-pem">[REDACTED PRIVATE KEY BLOCK]</span></div>
+                    <div class="term-line">-----END OPENSSH PRIVATE KEY-----</div>
+                  </div>
+                  <div class="stage-note" id="mask-demo-note">MASK=PROD active: screen tokens masked live and SessionLog scrubs multi-chunk PEM/PGP/.ppk blocks before writing to disk.</div>
                 </div>
-                <div class="stage-controls">
-                  <label class="stage-check"><input type="checkbox" data-fleet-host="prod-api-01" checked> prod-api-01 (PROD)</label>
-                  <label class="stage-check"><input type="checkbox" data-fleet-host="prod-api-02" checked> prod-api-02 (PROD)</label>
-                  <label class="stage-check"><input type="checkbox" data-fleet-host="stg-db-01" checked> stg-db-01 (STG)</label>
-                  <button type="button" class="stage-btn active" id="fleet-run-btn">Run Fleet Check</button>
-                  <button type="button" class="stage-btn" id="multiexec-toggle-btn">Arm MultiExec</button>
-                </div>
-                <div class="stage-banner" id="multiexec-banner" hidden>
-                  LIVE BROADCAST ARMED &middot; Typing mirrors to 3 target panes with PROD danger interlock enabled
-                </div>
-                <div class="stage-list" id="fleet-demo-results">
-                  <div class="stage-row"><code>prod-api-01</code><span class="t-ok">exit 0 &middot; 38ms &middot; up 48d</span></div>
-                  <div class="stage-row"><code>prod-api-02</code><span class="t-ok">exit 0 &middot; 42ms &middot; up 48d</span></div>
-                  <div class="stage-row"><code>stg-db-01</code><span class="t-ok">exit 0 &middot; 29ms &middot; up 14d</span></div>
-                </div>
-              </div>
 
-              <!-- 5. Global SSH Tunnel Manager -->
-              <div class="feature-pane" data-feature-pane="tunnels">
-                <div class="stage-header">
-                  <div>
-                    <h3>Global SSH Tunnel &amp; Port-Forward Manager</h3>
-                    <p>Inspect and toggle Local (<code>-L</code>), Remote (<code>-R</code>), and Dynamic SOCKS (<code>-D</code>) forwards across all open SSH sessions.</p>
+                <!-- 4. Parallel Fleet Runner & MultiExec -->
+                <div class="feature-pane" data-feature-pane="fleet">
+                  <div class="stage-controls">
+                    <label class="stage-check"><input type="checkbox" data-fleet-host="app-eu-01.prod" checked> app-eu-01.prod</label>
+                    <label class="stage-check"><input type="checkbox" data-fleet-host="app-eu-02.prod" checked> app-eu-02.prod</label>
+                    <label class="stage-check"><input type="checkbox" data-fleet-host="app-stg-01.internal" checked> app-stg-01.internal</label>
+                    <button type="button" class="stage-btn active" id="fleet-run-btn">Run Fleet Check</button>
+                    <button type="button" class="stage-btn" id="multiexec-toggle-btn">Arm MultiExec</button>
+                  </div>
+                  <div class="guard-banner" id="multiexec-banner" hidden>
+                    <span class="guard-badge">LIVE BROADCAST</span>
+                    <span>Typing mirrors to all selected target panes &middot; <strong>PROD</strong> safety interlock armed.</span>
+                  </div>
+                  <div class="fleet-grid" id="fleet-demo-results">
+                    <div class="fleet-row"><span class="env-chip env-prod">PROD</span><code>app-eu-01.prod</code><span class="t-ok">exit 0 &middot; 118ms</span><span class="t-muted">uptime 42d, load 0.34</span></div>
+                    <div class="fleet-row"><span class="env-chip env-prod">PROD</span><code>app-eu-02.prod</code><span class="t-ok">exit 0 &middot; 124ms</span><span class="t-muted">SHA-256 report ready</span></div>
+                    <div class="fleet-row"><span class="env-chip env-stg">STG</span><code>app-stg-01.internal</code><span class="t-ok">exit 0 &middot; 92ms</span><span class="t-muted">uptime 19d, load 0.12</span></div>
                   </div>
                 </div>
-                <div class="stage-list" id="tunnels-demo-list">
-                  <div class="stage-row" data-tunnel-row>
-                    <div><code>-L 127.0.0.1:5432 &rarr; db.internal:5432</code><div class="t-muted">prod-bastion-eu &middot; Local Forward</div></div>
-                    <div class="row-right"><span class="tag-ok" data-tunnel-state>ACTIVE</span><button type="button" class="stage-btn" data-tunnel-toggle>Stop</button></div>
-                  </div>
-                  <div class="stage-row" data-tunnel-row>
-                    <div><code>-D 127.0.0.1:1080</code><div class="t-muted">prod-bastion-eu &middot; Dynamic SOCKS5</div></div>
-                    <div class="row-right"><span class="tag-ok" data-tunnel-state>ACTIVE</span><button type="button" class="stage-btn" data-tunnel-toggle>Stop</button></div>
-                  </div>
-                  <div class="stage-row" data-tunnel-row>
-                    <div><code>-R 0.0.0.0:9000 &rarr; localhost:3000</code><div class="t-muted">stg-webhook-relay &middot; Remote Forward</div></div>
-                    <div class="row-right"><span class="stage-chip" data-tunnel-state>STOPPED</span><button type="button" class="stage-btn" data-tunnel-toggle>Start</button></div>
-                  </div>
-                </div>
-              </div>
 
-              <!-- 6. Cloud & Kubernetes Context HUD -->
-              <div class="feature-pane" data-feature-pane="cloud">
-                <div class="stage-header">
-                  <div>
-                    <h3>Cloud &amp; Kubernetes Context HUD</h3>
-                    <p>Click a <code>KUBECONFIG</code> context to switch your active cluster and inspect live AWS, Azure, GCP, and OpenBao posture.</p>
+                <!-- 5. Global SSH Tunnel Manager -->
+                <div class="feature-pane" data-feature-pane="tunnels">
+                  <div class="stage-note">Manage all Local (<code>-L</code>), Remote (<code>-R</code>), and Dynamic SOCKS (<code>-D</code>) forwards across active tabs:</div>
+                  <div class="fleet-grid" id="tunnels-demo-list">
+                    <div class="fleet-row" data-tunnel-row>
+                      <div><code>-L 127.0.0.1:5432 &rarr; db.internal:5432</code><div class="t-muted">prod-bastion-eu &middot; Local Forward</div></div>
+                      <div class="row-right"><span class="tag-ok" data-tunnel-state>ACTIVE</span><button type="button" class="stage-btn" data-tunnel-toggle>Stop</button></div>
+                    </div>
+                    <div class="fleet-row" data-tunnel-row>
+                      <div><code>-D 127.0.0.1:1080</code><div class="t-muted">prod-bastion-eu &middot; Dynamic SOCKS5</div></div>
+                      <div class="row-right"><span class="tag-ok" data-tunnel-state>ACTIVE</span><button type="button" class="stage-btn" data-tunnel-toggle>Stop</button></div>
+                    </div>
+                    <div class="fleet-row" data-tunnel-row>
+                      <div><code>-R 0.0.0.0:9000 &rarr; localhost:3000</code><div class="t-muted">stg-webhook-relay &middot; Remote Forward</div></div>
+                      <div class="row-right"><span class="stage-chip" data-tunnel-state>STOPPED</span><button type="button" class="stage-btn" data-tunnel-toggle>Start</button></div>
+                    </div>
                   </div>
                 </div>
-                <div class="stage-controls">
-                  <button type="button" class="stage-btn active" data-k8s-ctx="prod-eu-central">prod-eu-central (payments)</button>
-                  <button type="button" class="stage-btn" data-k8s-ctx="stg-us-east">stg-us-east (staging)</button>
-                  <button type="button" class="stage-btn" data-k8s-ctx="dev-local">docker-desktop (default)</button>
-                </div>
-                <div class="stage-grid-2">
-                  <div class="stage-mini-card"><span>Active K8s Context</span><strong id="cloud-k8s-active">prod-eu-central</strong></div>
-                  <div class="stage-mini-card"><span>AWS Profile / Region</span><strong id="cloud-aws-active">prod-secops &middot; eu-central-1</strong></div>
-                  <div class="stage-mini-card"><span>OpenBao Endpoint</span><strong>https://vault.internal:8200</strong></div>
-                  <div class="stage-mini-card"><span>Footer Telemetry Chip</span><strong class="t-accent" id="cloud-chip-active">K8S: prod-eu-central [PROD]</strong></div>
-                </div>
-              </div>
 
-              <!-- 7. Built-in Network Diagnostics -->
-              <div class="feature-pane" data-feature-pane="nettools">
-                <div class="stage-header">
-                  <div>
-                    <h3>Built-In Network &amp; SysOps Diagnostics</h3>
-                    <p>Switch diagnostic tools or run a quick DevOps port scan with validated target inputs and zero shell injection.</p>
+                <!-- 6. Cloud & Kubernetes Context HUD -->
+                <div class="feature-pane" data-feature-pane="cloud">
+                  <div class="stage-controls">
+                    <span class="ctrl-label">KUBECONFIG:</span>
+                    <button type="button" class="stage-btn active" data-k8s-ctx="prod-eu-central">prod-eu-central</button>
+                    <button type="button" class="stage-btn" data-k8s-ctx="stg-us-east">stg-us-east</button>
+                    <button type="button" class="stage-btn" data-k8s-ctx="dev-local">docker-desktop</button>
+                  </div>
+                  <div class="stage-grid-2">
+                    <div class="stage-mini-card"><span>Active K8s Context</span><strong id="cloud-k8s-active">prod-eu-central</strong></div>
+                    <div class="stage-mini-card"><span>AWS Profile / SSO Region</span><strong id="cloud-aws-active">prod-secops &middot; eu-central-1</strong></div>
+                    <div class="stage-mini-card"><span>OpenBao Health</span><strong class="t-ok">SEALED=false &middot; https://vault.internal:8200</strong></div>
+                    <div class="stage-mini-card"><span>Active Session Namespace</span><strong class="t-accent" id="cloud-chip-active">payments [PROD GUARD]</strong></div>
                   </div>
                 </div>
-                <div class="stage-controls">
-                  <button type="button" class="stage-btn active" data-net-tab="ports">Port Scan (DevOps Preset)</button>
-                  <button type="button" class="stage-btn" data-net-tab="dns">DNS Resolver</button>
-                  <button type="button" class="stage-btn" data-net-tab="nics">Local NICs</button>
-                  <button type="button" class="stage-btn" id="net-rescan-btn">Re-scan 10.24.0.12</button>
-                </div>
-                <div class="stage-terminal">
-                  <pre class="stage-pre" id="net-demo-pre">TARGET: 10.24.0.12 (DevOps Preset · 64-port cap)
-22/tcp   [OPEN]    4 ms   OpenSSH
+
+                <!-- 7. Built-in Network Diagnostics -->
+                <div class="feature-pane" data-feature-pane="nettools">
+                  <div class="stage-controls">
+                    <button type="button" class="stage-btn active" data-net-tab="ports">Port Scan (DevOps Preset)</button>
+                    <button type="button" class="stage-btn" data-net-tab="dns">DNS Resolver</button>
+                    <button type="button" class="stage-btn" data-net-tab="nics">Local NICs</button>
+                    <button type="button" class="stage-btn active" id="net-rescan-btn">Re-scan 10.24.0.12</button>
+                  </div>
+                  <div class="term-output stage-screen" id="net-demo-screen">
+                    <div class="term-line t-prompt">nettools&gt; scan 10.24.0.12 --preset devops (64-port cap · zero shell exec)</div>
+                    <pre class="stage-pre" id="net-demo-pre">22/tcp   [OPEN]    4 ms   OpenSSH
 443/tcp  [OPEN]    6 ms   HTTPS Ingress
 5432/tcp [CLOSED]  3 ms   PostgreSQL
 6443/tcp [OPEN]    8 ms   Kubernetes API
 8200/tcp [OPEN]    5 ms   OpenBao API</pre>
-                </div>
-              </div>
-
-              <!-- 8. 27 Built-in Runbooks & Safe Macros -->
-              <div class="feature-pane" data-feature-pane="runbooks">
-                <div class="stage-header">
-                  <div>
-                    <h3>27 Built-In Runbooks &amp; Prompt-Aware Macros</h3>
-                    <p>Select a bundled DevSecOps runbook, edit its <code>{{variable}}</code> parameter, and preview `# mode: exec` self-deleting execution.</p>
                   </div>
                 </div>
-                <div class="stage-controls">
-                  <button type="button" class="stage-btn active" data-runbook="k8s">k8s-pod-triage.sh</button>
-                  <button type="button" class="stage-btn" data-runbook="tls">tls-cert-expiry.sh</button>
-                  <button type="button" class="stage-btn" data-runbook="disk">docker-disk-audit.sh</button>
-                </div>
-                <div class="stage-controls">
-                  <label class="ctrl-label" for="runbook-var-input">{{target}} =</label>
-                  <input id="runbook-var-input" class="stage-input" type="text" value="payments">
-                  <button type="button" class="stage-btn active" id="runbook-exec-btn">Preview Exec</button>
-                </div>
-                <div class="stage-terminal">
-                  <pre class="stage-pre" id="runbook-demo-pre"># mode: exec (streams via 0600 self-deleting temp runner)
-kubectl get pods -n payments --field-selector=status.phase!=Running
+
+                <!-- 8. 27 Built-in Runbooks & Safe Macros -->
+                <div class="feature-pane" data-feature-pane="runbooks">
+                  <div class="stage-controls">
+                    <button type="button" class="stage-btn active" data-runbook="k8s">k8s-pod-triage.sh</button>
+                    <button type="button" class="stage-btn" data-runbook="tls">tls-cert-expiry.sh</button>
+                    <button type="button" class="stage-btn" data-runbook="disk">docker-disk-audit.sh</button>
+                  </div>
+                  <div class="stage-controls">
+                    <label class="ctrl-label" for="runbook-var-input">{{target}} =</label>
+                    <input id="runbook-var-input" class="stage-input" type="text" value="payments">
+                    <button type="button" class="stage-btn active" id="runbook-exec-btn">Preview Exec</button>
+                  </div>
+                  <div class="term-output stage-screen">
+                    <div class="term-line t-prompt"># mode: exec &middot; 0600 temp runner &middot; prompt-aware macro guard</div>
+                    <pre class="stage-pre" id="runbook-demo-pre">kubectl get pods -n payments --field-selector=status.phase!=Running
 # Wait-free macro playback skips secret prompts &amp; fills placeholders cleanly.</pre>
-                </div>
-              </div>
-
-              <!-- 9. SSH Hygiene, Audit & Workstation Lock -->
-              <div class="feature-pane" data-feature-pane="audit">
-                <div class="stage-header">
-                  <div>
-                    <h3>SSH Hygiene, Redacted Audit Viewer &amp; Cockpit Lock</h3>
-                    <p>Filter pre-redacted <code>PROD</code> transcripts or click <strong>Lock Cockpit</strong> to test clipboard clearing and blur-overlay protection.</p>
                   </div>
                 </div>
-                <div class="stage-controls">
-                  <input id="audit-filter-input" class="stage-input" type="text" placeholder="Filter audit log (e.g. kubectl, REDACTED, ed25519)...">
-                  <button type="button" class="stage-btn danger-btn" id="audit-lock-btn">Lock Cockpit (Ctrl+Alt+L)</button>
-                </div>
-                <div class="audit-stage-wrap">
-                  <div class="stage-terminal" id="audit-demo-terminal">
-                    <pre class="stage-pre" id="audit-demo-pre">2026-12-05T21:14:02Z [PROD] ssh key ed25519 SHA256:9xKp...verified
+
+                <!-- 9. SSH Hygiene, Audit & Workstation Lock -->
+                <div class="feature-pane" data-feature-pane="audit">
+                  <div class="stage-controls">
+                    <input id="audit-filter-input" class="stage-input" type="text" placeholder="Filter redacted audit log (e.g. kubectl, REDACTED, ed25519)...">
+                    <button type="button" class="stage-btn danger-btn" id="audit-lock-btn">Lock Cockpit (Ctrl+Alt+L)</button>
+                  </div>
+                  <div class="audit-stage-wrap">
+                    <div class="term-output stage-screen" id="audit-demo-terminal">
+                      <pre class="stage-pre" id="audit-demo-pre">2026-12-05T21:14:02Z [PROD] ssh key ed25519 SHA256:9xKp...verified
 2026-12-05T21:14:19Z [PROD] export TOKEN=[REDACTED:BEARER_TOKEN]
 2026-12-05T21:14:44Z [PROD] kubectl rollout status deploy/api-gateway (exit 0)
 2026-12-05T21:15:08Z [SHA-256] Incident bundle integrity digest ready</pre>
-                  </div>
-                  <div class="stage-lock-overlay" id="audit-lock-overlay" hidden>
-                    <strong>AlphaGateTerm Workstation Locked</strong>
-                    <span>OS Clipboard Wiped &middot; Sessions still running securely in background</span>
-                    <button type="button" class="stage-btn active" id="audit-unlock-btn">Unlock Preview</button>
+                    </div>
+                    <div class="stage-lock-overlay" id="audit-lock-overlay" hidden>
+                      <strong>AlphaGateTerm Workstation Locked</strong>
+                      <span>OS Clipboard Wiped &middot; Sessions still running securely in background</span>
+                      <button type="button" class="stage-btn active" id="audit-unlock-btn">Unlock Preview</button>
+                    </div>
                   </div>
                 </div>
               </div>
+            </div>
+
+            <div class="cockpit-telemetry">
+              <span>SSH &middot; ED25519</span>
+              <span id="stage-tel-k8s">K8S: prod-eu-central</span>
+              <span class="t-accent" id="stage-tel-mask">MASK: PROD</span>
+              <span id="stage-tel-rec">REC: AUDIT REDACTED</span>
+              <span class="t-ok">FUSES: VERIFIED</span>
             </div>
           </div>
         </div>
