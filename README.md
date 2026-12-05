@@ -74,7 +74,7 @@ Per-user data is stored outside the program install folder (`%APPDATA%\AlphaGate
 
 ## Creator
 
-**Abdulrahman A. Muhammad** — DevOps & Cloud Engineer · Tech Educator at MrAlphaHub
+**Abdulrahman A. Muhammad** — DevSecOps / DevOps Engineer
 
 - LinkedIn: [linkedin.com/in/Abdulrahman-A-Muhammad](https://www.linkedin.com/in/Abdulrahman-A-Muhammad)
 - GitHub: [github.com/abdulrahman-a-muhammad0](https://github.com/abdulrahman-a-muhammad0)
