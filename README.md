@@ -1,0 +1,76 @@
+# AlphaGate
+
+**DevSecOps, Cloud, and SysOps Terminal Workstation**
+
+[![Latest Release](https://img.shields.io/github/v/release/abdulrahman-a-muhammad0/AlphaGateTerm-releases?style=flat-square&color=10b981)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
+[![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-0ea5e9?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
+
+AlphaGate is a security-hardened, environment-aware SSH, SFTP, RDP, VNC, Serial, and local shell workstation built for infrastructure operators and DevSecOps engineers. Every installer ships with Electron hardening fuses verified at build time and automatic update support.
+
+---
+
+## Downloads
+
+Download the latest installers and `SHA256SUMS.txt` from the [Latest Release](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest):
+
+| Platform | Architecture | Format | Notes |
+| :--- | :--- | :--- | :--- |
+| **Windows** | `x64` | NSIS Installer (`.exe`) | Auto-updates supported |
+| **macOS** | Apple Silicon (`arm64`) | Disk Image (`.dmg`) | Update notifications enabled |
+| **Linux** | `x64` | `.AppImage` / `.deb` | Auto-updates supported |
+| **All** | — | `SHA256SUMS.txt` | Build checksums |
+
+---
+
+## Verify Checksums
+
+Compare the downloaded installer against `SHA256SUMS.txt` from the release page:
+
+**Windows (PowerShell):**
+```powershell
+Get-FileHash .\AlphaGate-1.0.0-win-x64-installer.exe -Algorithm SHA256
+```
+
+**Linux / macOS:**
+```bash
+sha256sum -c SHA256SUMS.txt --ignore-missing
+# or on macOS:
+shasum -a 256 AlphaGate-*.dmg
+```
+
+> [!NOTE]
+> Current builds are unsigned. On first launch, Windows SmartScreen or macOS Gatekeeper may show an unrecognized publisher prompt until code-signing certificates are added.
+
+---
+
+## Key Capabilities
+
+- **4-Zone Obsidian Cockpit**: Environment-coded session tabs (`PROD`, `STG`, `DEV`), centered Quick Jump (`Ctrl+K`), split layouts (`1x1`, `2x1`, `2x2`), inline Follow-SSH SFTP, and live telemetry bar.
+- **Zero-Clipboard Secret Vault & OpenBao (`Ctrl+Alt+V`)**: OS-encrypted local secret vault (Windows DPAPI / macOS Keychain / Linux Secret Service) and OpenBao KV v2 client that inject secrets directly into PTY stdin without touching the clipboard.
+- **Production Safety Guard & Live Secret Masking**: Typed and screen-buffer guardrails before destructive commands run on `PROD`, plus real-time terminal masking and multi-chunk PEM/PGP/PuTTY `.ppk` redaction in session logs.
+- **Parallel Fleet Runner & MultiExec (`Ctrl+Alt+E`)**: Execute commands across multiple SSH hosts concurrently with redacted Markdown incident reports, or mirror keystrokes under a guarded `LIVE BROADCAST` interlock.
+- **Global SSH Tunnels (`Ctrl+Alt+T`) & NetTools (`Ctrl+Alt+N`)**: Manage all `-L` / `-R` / `-D` forwards across active tabs and run built-in TCP port scans, DNS lookups, ping, traceroute, and NIC inspection without shell injection.
+- **Cloud & Kubernetes Context HUD (`Ctrl+Alt+K`)**: Inspect and switch `KUBECONFIG` contexts and view AWS, Azure, GCP, and OpenBao session state.
+- **Automation Runbooks & Safe Macros**: 27 built-in DevSecOps, Cloud, SRE, and SysOps runbooks with `{{variable}}` prompts, self-deleting `# mode: exec` execution, and prompt-aware macro recording with secret placeholders.
+- **SSH Hygiene, Audit Viewer & Workstation Lock (`Ctrl+Alt+L`)**: Inspect SSH keys/`known_hosts`, search redacted session transcripts, and lock the cockpit with clipboard clearing.
+
+---
+
+## Security & Hardening
+
+Every release binary is checked post-build for Electron Fuses:
+
+- `OnlyLoadAppFromAsar = Enabled`
+- `EnableEmbeddedAsarIntegrityValidation = Enabled`
+- `EnableCookieEncryption = Enabled`
+- `EnableNodeCliInspectArguments = Disabled`
+
+Per-user data is stored outside the program install folder (`%APPDATA%\AlphaGate` on Windows: `home\.ssh\config`, `Keys\`, `Scripts\`, encrypted vault, and logs), so app updates and uninstalls preserve your keys, scripts, and settings. Drop SSH private keys into `Keys\` to auto-generate connection profiles on startup.
+
+---
+
+## License & Attribution
+
+Released under the **MIT License**.
+Copyright (c) 2026 AlphaGate. Built on upstream [electerm](https://github.com/electerm/electerm) (Copyright (c) since 2017 ZHAO Xudong, MIT License).
