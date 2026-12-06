@@ -2,7 +2,7 @@
 
 **Security-First DevSecOps, Cloud, and SysOps Terminal Workstation**
 
-**Website:** https://rasdar-io.github.io/RasdTerm-releases/
+**Website:** https://rasdar-io.web.app/rasdterm (Mirror: https://rasdar-io.github.io/RasdTerm-releases/)
 
 [![Latest Release](https://img.shields.io/github/v/release/rasdar-io/RasdTerm-releases?style=flat-square&color=10b981)](https://github.com/rasdar-io/RasdTerm-releases/releases/latest)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-0ea5e9?style=flat-square)](https://github.com/rasdar-io/RasdTerm-releases/releases/latest)
@@ -10,7 +10,7 @@
 
 **RasdTerm** is a security-hardened, environment-aware SSH, SFTP, RDP, VNC, Serial, and local shell workstation built by **Rasdar** for infrastructure operators, MSPs, and DevSecOps engineers. Every installer ships with Electron hardening fuses verified at build time and automatic update support.
 
-Part of the **Rasdar** operational suite alongside **Rasdar One** (modular MSP & infrastructure platform featuring **RasdNet**, **RasdCore**, **RasdID**, **RasdPay**, **RasdDesk**, **RasdVault**, **RasdShield**, and **RasdInsight** - coming soon).
+Part of the **[Rasdar](https://rasdar-io.web.app/)** operational suite alongside **[Rasdar One](https://rasdar-io.web.app/one)** (modular MSP & infrastructure platform featuring **RasdNet**, **RasdCore**, **RasdID**, **RasdPay**, **RasdDesk**, **RasdVault**, **RasdShield**, and **RasdInsight** - coming soon).
 
 ---
 
@@ -41,10 +41,10 @@ curl -fsSL https://rasdar-io.github.io/RasdTerm-releases/install.sh | bash
 
 **Debian / Ubuntu Direct (`apt`):**
 ```bash
-curl -fLO https://github.com/rasdar-io/RasdTerm-releases/releases/download/v1.0.2/RasdTerm-1.0.2-linux-amd64.deb
-curl -fLO https://github.com/rasdar-io/RasdTerm-releases/releases/download/v1.0.2/SHA256SUMS.txt
+curl -fLO https://github.com/rasdar-io/RasdTerm-releases/releases/download/v1.0.3/RasdTerm-1.0.3-linux-amd64.deb
+curl -fLO https://github.com/rasdar-io/RasdTerm-releases/releases/download/v1.0.3/SHA256SUMS.txt
 sha256sum -c SHA256SUMS.txt --ignore-missing
-sudo apt-get install -y ./RasdTerm-1.0.2-linux-amd64.deb
+sudo apt-get install -y ./RasdTerm-1.0.3-linux-amd64.deb
 ```
 
 **GitHub CLI (`gh`):**
@@ -60,7 +60,7 @@ Compare the downloaded installer against `SHA256SUMS.txt` from the release page:
 
 **Windows (PowerShell):**
 ```powershell
-Get-FileHash .\RasdTerm-1.0.2-win-x64-installer.exe -Algorithm SHA256
+Get-FileHash .\RasdTerm-1.0.3-win-x64-installer.exe -Algorithm SHA256
 ```
 
 **Linux / macOS:**

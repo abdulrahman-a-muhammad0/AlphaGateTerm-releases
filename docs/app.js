@@ -1,6 +1,6 @@
 (() => {
   const REPO = 'rasdar-io/RasdTerm-releases'
-  const FALLBACK_TAG = 'v1.0.2'
+  const FALLBACK_TAG = 'v1.0.3'
 
   const verifyCommands = {
     win: (file) => `Get-FileHash .\\${file} -Algorithm SHA256\n# Compare output against SHA256SUMS.txt from the release page`,
@@ -10,10 +10,10 @@
 
   let currentTag = FALLBACK_TAG
   let activeFiles = {
-    win: `RasdTerm-1.0.2-win-x64-installer.exe`,
-    mac: `RasdTerm-1.0.2-mac-arm64.dmg`,
-    linux: `RasdTerm-1.0.2-linux-x86_64.AppImage`,
-    deb: `RasdTerm-1.0.2-linux-amd64.deb`
+    win: `RasdTerm-1.0.3-win-x64-installer.exe`,
+    mac: `RasdTerm-1.0.3-mac-arm64.dmg`,
+    linux: `RasdTerm-1.0.3-linux-x86_64.AppImage`,
+    deb: `RasdTerm-1.0.3-linux-amd64.deb`
   }
   const PAGES_BASE = 'https://rasdar-io.github.io/RasdTerm-releases'
   let currentVerifyTab = detectOS() === 'mac' ? 'mac' : detectOS() === 'linux' ? 'linux' : 'win'
@@ -122,7 +122,7 @@
     let winAsset = { name: activeFiles.win, url: `${fallbackBase}/${activeFiles.win}`, size: '' }
     let macAsset = { name: activeFiles.mac, url: `${fallbackBase}/${activeFiles.mac}`, size: '' }
     let appImageAsset = { name: activeFiles.linux, url: `${fallbackBase}/${activeFiles.linux}`, size: '' }
-    let debAsset = { name: 'RasdTerm-1.0.2-linux-amd64.deb', url: `${fallbackBase}/RasdTerm-1.0.2-linux-amd64.deb`, size: '' }
+    let debAsset = { name: 'RasdTerm-1.0.3-linux-amd64.deb', url: `${fallbackBase}/RasdTerm-1.0.3-linux-amd64.deb`, size: '' }
     let sumsUrl = `https://github.com/${REPO}/releases/latest/download/SHA256SUMS.txt`
 
     try {

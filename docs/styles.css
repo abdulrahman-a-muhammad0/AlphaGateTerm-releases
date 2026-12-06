@@ -305,6 +305,46 @@ code {
   margin-bottom: 22px;
 }
 
+.tree-breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0 auto 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(11, 15, 20, 0.86);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.tree-breadcrumb strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tree-breadcrumb a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.tree-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.tree-sep {
+  opacity: 0.55;
+}
+
+.hero-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .dot-live {
   width: 8px;
   height: 8px;
