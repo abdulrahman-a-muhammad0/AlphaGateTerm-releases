@@ -7,7 +7,7 @@ Set-StrictMode -Version Latest
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$Repo = 'abdulrahman-a-muhammad0/RasdTerm-releases'
+$Repo = 'rasdar-io/RasdTerm-releases'
 $ApiUrl = "https://api.github.com/repos/$Repo/releases/latest"
 $Headers = @{
   Accept = 'application/vnd.github+json'

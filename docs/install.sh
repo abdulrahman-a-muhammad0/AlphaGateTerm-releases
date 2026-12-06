@@ -5,7 +5,7 @@
 
 set -euo pipefail
 
-REPO="abdulrahman-a-muhammad0/RasdTerm-releases"
+REPO="rasdar-io/RasdTerm-releases"
 API_URL="https://api.github.com/repos/${REPO}/releases/latest"
 
 need_cmd() {

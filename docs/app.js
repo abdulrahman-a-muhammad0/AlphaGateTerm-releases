@@ -1,5 +1,5 @@
 (() => {
-  const REPO = 'abdulrahman-a-muhammad0/RasdTerm-releases'
+  const REPO = 'rasdar-io/RasdTerm-releases'
   const FALLBACK_TAG = 'v1.0.0'
 
   const verifyCommands = {
@@ -15,7 +15,7 @@
     linux: `RasdTerm-1.0.0-linux-x86_64.AppImage`,
     deb: `RasdTerm-1.0.0-linux-amd64.deb`
   }
-  const PAGES_BASE = 'https://abdulrahman-a-muhammad0.github.io/RasdTerm-releases'
+  const PAGES_BASE = 'https://rasdar-io.github.io/RasdTerm-releases'
   let currentVerifyTab = detectOS() === 'mac' ? 'mac' : detectOS() === 'linux' ? 'linux' : 'win'
   let currentCliTab = detectOS() === 'mac' ? 'mac-dmg' : detectOS() === 'linux' ? 'linux-deb' : 'win-script'
 

@@ -2,11 +2,11 @@
 
 **Security-First DevSecOps, Cloud, and SysOps Terminal Workstation**
 
-**Website:** https://abdulrahman-a-muhammad0.github.io/RasdTerm-releases/
+**Website:** https://rasdar-io.github.io/RasdTerm-releases/
 
-[![Latest Release](https://img.shields.io/github/v/release/abdulrahman-a-muhammad0/RasdTerm-releases?style=flat-square&color=10b981)](https://github.com/abdulrahman-a-muhammad0/RasdTerm-releases/releases/latest)
-[![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-0ea5e9?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/RasdTerm-releases/releases/latest)
-[![Freeware](https://img.shields.io/badge/price-Free%20Forever-64748b?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/RasdTerm-releases/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/rasdar-io/RasdTerm-releases?style=flat-square&color=10b981)](https://github.com/rasdar-io/RasdTerm-releases/releases/latest)
+[![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-0ea5e9?style=flat-square)](https://github.com/rasdar-io/RasdTerm-releases/releases/latest)
+[![Freeware](https://img.shields.io/badge/price-Free%20Forever-64748b?style=flat-square)](https://github.com/rasdar-io/RasdTerm-releases/releases/latest)
 
 **RasdTerm** is a security-hardened, environment-aware SSH, SFTP, RDP, VNC, Serial, and local shell workstation built by **Rasdar** for infrastructure operators, MSPs, and DevSecOps engineers. Every installer ships with Electron hardening fuses verified at build time and automatic update support.
 
@@ -16,7 +16,7 @@ Part of the **Rasdar** operational suite alongside **Rasdar One** (modular MSP &
 
 ## Downloads
 
-Download the latest installers and `SHA256SUMS.txt` from the [Latest Release](https://github.com/abdulrahman-a-muhammad0/RasdTerm-releases/releases/latest):
+Download the latest installers and `SHA256SUMS.txt` from the [Latest Release](https://github.com/rasdar-io/RasdTerm-releases/releases/latest):
 
 | Platform | Architecture | Format | Notes |
 | :--- | :--- | :--- | :--- |
@@ -29,27 +29,27 @@ Download the latest installers and `SHA256SUMS.txt` from the [Latest Release](ht
 
 **Windows (PowerShell):**
 ```powershell
-irm https://abdulrahman-a-muhammad0.github.io/RasdTerm-releases/install.ps1 | iex
+irm https://rasdar-io.github.io/RasdTerm-releases/install.ps1 | iex
 # Silent install:
-$env:RASDTERM_SILENT='1'; irm https://abdulrahman-a-muhammad0.github.io/RasdTerm-releases/install.ps1 | iex
+$env:RASDTERM_SILENT='1'; irm https://rasdar-io.github.io/RasdTerm-releases/install.ps1 | iex
 ```
 
 **Linux / macOS (Apple Silicon):**
 ```bash
-curl -fsSL https://abdulrahman-a-muhammad0.github.io/RasdTerm-releases/install.sh | bash
+curl -fsSL https://rasdar-io.github.io/RasdTerm-releases/install.sh | bash
 ```
 
 **Debian / Ubuntu Direct (`apt`):**
 ```bash
-curl -fLO https://github.com/abdulrahman-a-muhammad0/RasdTerm-releases/releases/download/v1.0.0/RasdTerm-1.0.0-linux-amd64.deb
-curl -fLO https://github.com/abdulrahman-a-muhammad0/RasdTerm-releases/releases/download/v1.0.0/SHA256SUMS.txt
+curl -fLO https://github.com/rasdar-io/RasdTerm-releases/releases/download/v1.0.0/RasdTerm-1.0.0-linux-amd64.deb
+curl -fLO https://github.com/rasdar-io/RasdTerm-releases/releases/download/v1.0.0/SHA256SUMS.txt
 sha256sum -c SHA256SUMS.txt --ignore-missing
 sudo apt-get install -y ./RasdTerm-1.0.0-linux-amd64.deb
 ```
 
 **GitHub CLI (`gh`):**
 ```bash
-gh release download --repo abdulrahman-a-muhammad0/RasdTerm-releases --pattern "SHA256SUMS.txt" --pattern "*.exe"
+gh release download --repo rasdar-io/RasdTerm-releases --pattern "SHA256SUMS.txt" --pattern "*.exe"
 ```
 
 ---
@@ -105,9 +105,9 @@ Per-user data is stored outside the program install folder (`%APPDATA%\alphagate
 
 **Rasdar** - Local-first infrastructure operations, DevSecOps tooling, and modular MSP/network monitoring software (**RasdTerm** and **Rasdar One**) for MENA & global teams.
 
-- Website: [RasdTerm by Rasdar](https://abdulrahman-a-muhammad0.github.io/RasdTerm-releases/)
+- Website: [RasdTerm by Rasdar](https://rasdar-io.github.io/RasdTerm-releases/)
 - LinkedIn: [linkedin.com/company/rasdar](https://www.linkedin.com/company/rasdar)
-- Releases: [github.com/abdulrahman-a-muhammad0/RasdTerm-releases](https://github.com/abdulrahman-a-muhammad0/RasdTerm-releases/releases)
+- Releases: [github.com/rasdar-io/RasdTerm-releases](https://github.com/rasdar-io/RasdTerm-releases/releases)
 
 ---
 
