@@ -1,20 +1,20 @@
-# AlphaGateTerm Windows CLI Installer (PowerShell 5.1+)
+# RasdTerm (by Rasdar) Windows CLI Installer (PowerShell 5.1+)
 # Fetches the latest release from GitHub, verifies SHA-256 against SHA256SUMS.txt, and launches the installer.
-# Set $env:ALPHAGATETERM_SILENT = '1' before running for unattended (/S) installation.
+# Set $env:RASDTERM_SILENT = '1' before running for unattended (/S) installation.
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$Repo = 'abdulrahman-a-muhammad0/AlphaGateTerm-releases'
+$Repo = 'abdulrahman-a-muhammad0/RasdTerm-releases'
 $ApiUrl = "https://api.github.com/repos/$Repo/releases/latest"
 $Headers = @{
   Accept = 'application/vnd.github+json'
-  'User-Agent' = 'AlphaGateTerm-CLI-Installer'
+  'User-Agent' = 'RasdTerm-CLI-Installer'
 }
 
-Write-Host "Fetching latest AlphaGateTerm release metadata..." -ForegroundColor Cyan
+Write-Host "Fetching latest RasdTerm release metadata..." -ForegroundColor Cyan
 $Release = Invoke-RestMethod -Uri $ApiUrl -Headers $Headers -UseBasicParsing
 $Tag = $Release.tag_name
 $Assets = @($Release.assets)
@@ -29,7 +29,7 @@ if (-not $SumsAsset) {
   throw "Could not find SHA256SUMS.txt in release $Tag; refusing unverified download."
 }
 
-$WorkDir = Join-Path ([IO.Path]::GetTempPath()) ("alphagateterm-install-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
+$WorkDir = Join-Path ([IO.Path]::GetTempPath()) ("rasdterm-install-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
 New-Item -ItemType Directory -Force -Path $WorkDir | Out-Null
 
 try {
@@ -61,11 +61,11 @@ try {
 
   Write-Host "SHA-256 verified: $ActualHash" -ForegroundColor Green
 
-  if ($env:ALPHAGATETERM_SILENT -eq '1') {
+  if ($env:RASDTERM_SILENT -eq '1') {
     Write-Host "Running silent installer (/S)..." -ForegroundColor Cyan
     $Proc = Start-Process -FilePath $ExePath -ArgumentList '/S' -Wait -PassThru
   } else {
-    Write-Host "Launching AlphaGateTerm installer..." -ForegroundColor Cyan
+    Write-Host "Launching RasdTerm installer..." -ForegroundColor Cyan
     $Proc = Start-Process -FilePath $ExePath -Wait -PassThru
   }
 
@@ -73,7 +73,7 @@ try {
     throw "Installer exited with code $($Proc.ExitCode)."
   }
 
-  Write-Host "AlphaGateTerm $Tag installed successfully." -ForegroundColor Green
+  Write-Host "RasdTerm $Tag installed successfully." -ForegroundColor Green
 } finally {
   if (Test-Path $WorkDir) {
     Remove-Item -Recurse -Force -Path $WorkDir -ErrorAction SilentlyContinue

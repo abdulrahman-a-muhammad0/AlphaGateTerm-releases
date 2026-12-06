@@ -143,6 +143,19 @@ code {
   text-decoration: none;
 }
 
+.brand-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+@media (max-width: 640px) {
+  .brand-sub {
+    display: none;
+  }
+}
+
 .version-pill {
   font-family: var(--font-mono);
   font-size: 0.72rem;

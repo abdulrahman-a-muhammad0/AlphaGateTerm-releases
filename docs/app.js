@@ -1,5 +1,5 @@
 (() => {
-  const REPO = 'abdulrahman-a-muhammad0/AlphaGateTerm-releases'
+  const REPO = 'abdulrahman-a-muhammad0/RasdTerm-releases'
   const FALLBACK_TAG = 'v1.0.0'
 
   const verifyCommands = {
@@ -10,12 +10,12 @@
 
   let currentTag = FALLBACK_TAG
   let activeFiles = {
-    win: `AlphaGateTerm-1.0.0-win-x64-installer.exe`,
-    mac: `AlphaGateTerm-1.0.0-mac-arm64.dmg`,
-    linux: `AlphaGateTerm-1.0.0-linux-x86_64.AppImage`,
-    deb: `AlphaGateTerm-1.0.0-linux-amd64.deb`
+    win: `RasdTerm-1.0.0-win-x64-installer.exe`,
+    mac: `RasdTerm-1.0.0-mac-arm64.dmg`,
+    linux: `RasdTerm-1.0.0-linux-x86_64.AppImage`,
+    deb: `RasdTerm-1.0.0-linux-amd64.deb`
   }
-  const PAGES_BASE = 'https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases'
+  const PAGES_BASE = 'https://abdulrahman-a-muhammad0.github.io/RasdTerm-releases'
   let currentVerifyTab = detectOS() === 'mac' ? 'mac' : detectOS() === 'linux' ? 'linux' : 'win'
   let currentCliTab = detectOS() === 'mac' ? 'mac-dmg' : detectOS() === 'linux' ? 'linux-deb' : 'win-script'
 
@@ -122,7 +122,7 @@
     let winAsset = { name: activeFiles.win, url: `${fallbackBase}/${activeFiles.win}`, size: '' }
     let macAsset = { name: activeFiles.mac, url: `${fallbackBase}/${activeFiles.mac}`, size: '' }
     let appImageAsset = { name: activeFiles.linux, url: `${fallbackBase}/${activeFiles.linux}`, size: '' }
-    let debAsset = { name: 'AlphaGateTerm-1.0.0-linux-amd64.deb', url: `${fallbackBase}/AlphaGateTerm-1.0.0-linux-amd64.deb`, size: '' }
+    let debAsset = { name: 'RasdTerm-1.0.0-linux-amd64.deb', url: `${fallbackBase}/RasdTerm-1.0.0-linux-amd64.deb`, size: '' }
     let sumsUrl = `https://github.com/${REPO}/releases/latest/download/SHA256SUMS.txt`
 
     try {
@@ -203,7 +203,7 @@
 irm ${PAGES_BASE}/install.ps1 | iex
 
 # Silent unattended install (/S):
-$env:ALPHAGATETERM_SILENT='1'; irm ${PAGES_BASE}/install.ps1 | iex`,
+$env:RASDTERM_SILENT='1'; irm ${PAGES_BASE}/install.ps1 | iex`,
       'win-manual':
 `curl.exe -fLO "${dlBase}/${activeFiles.win}"
 curl.exe -fLO "${dlBase}/SHA256SUMS.txt"
@@ -224,12 +224,12 @@ chmod +x "./${activeFiles.linux}" && "./${activeFiles.linux}"`,
 curl -fsSL ${PAGES_BASE}/install.sh | bash
 
 # Force Linux AppImage instead of .deb:
-curl -fsSL ${PAGES_BASE}/install.sh | ALPHAGATETERM_FORMAT=appimage bash`,
+curl -fsSL ${PAGES_BASE}/install.sh | RASDTERM_FORMAT=appimage bash`,
       'mac-dmg':
 `curl -fLO "${dlBase}/${activeFiles.mac}"
 curl -fLO "${dlBase}/SHA256SUMS.txt"
 shasum -a 256 "./${activeFiles.mac}" && grep "${activeFiles.mac}" SHA256SUMS.txt
-hdiutil attach "./${activeFiles.mac}" -nobrowse && cp -R /Volumes/AlphaGateTerm*/AlphaGateTerm.app /Applications/`,
+hdiutil attach "./${activeFiles.mac}" -nobrowse && cp -R /Volumes/RasdTerm*/RasdTerm.app /Applications/`,
       'gh-cli':
 `# Requires GitHub CLI (https://cli.github.com/):
 gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.win}" --pattern "SHA256SUMS.txt"   # Windows
@@ -539,7 +539,7 @@ gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.mac}" 
     const netPre = document.getElementById('net-demo-pre')
     const netSnapshots = {
       ports: (ms) => `22/tcp   [OPEN]    ${ms} ms   OpenSSH\n443/tcp  [OPEN]    ${ms + 2} ms   HTTPS Ingress\n5432/tcp [CLOSED]  ${ms - 1} ms   PostgreSQL\n6443/tcp [OPEN]    ${ms + 4} ms   Kubernetes API\n8200/tcp [OPEN]    ${ms + 1} ms   OpenBao API`,
-      dns: () => `QUERY: api.internal.alphagate.local\nA      10.24.0.12   TTL 60\nAAAA   fd00:24::12  TTL 60\nTXT    "v=spf1 -all"\nPTR    prod-api-01.eu-central.internal`,
+      dns: () => `QUERY: api.internal.rasdar.local\nA      10.24.0.12   TTL 60\nAAAA   fd00:24::12  TTL 60\nTXT    "v=spf1 -all"\nPTR    prod-api-01.eu-central.internal`,
       nics: () => `eth0    10.24.0.5/24        [LAN/EXT]  MAC 02:42:ac:11:00:05\ntun0    172.18.0.14/16      [VPN]      WireGuard\nlo      127.0.0.1/8         [LOOPBACK]`
     }
     function renderNet (bump = 4) {

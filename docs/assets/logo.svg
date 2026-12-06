@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E9F8E"/><stop offset="1" stop-color="#2BD4C8"/></linearGradient></defs><polygon points="50,3 90.7,26.5 90.7,73.5 50,97 9.3,73.5 9.3,26.5" fill="#0B0F14" stroke="url(#g)" stroke-width="4.5" stroke-linejoin="round"/><polyline points="29,72 50,27 71,72" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="44.5" y="56" width="11" height="13" fill="#FFB020"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="RasdTerm">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#102f3a" stroke="#1b4a59" stroke-width="2"/>
+  <path d="M17 22l12 10-12 10" fill="none" stroke="#7fe4d2" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="33" y="38" width="15" height="6" rx="2" fill="#FFB020"/>
+</svg>

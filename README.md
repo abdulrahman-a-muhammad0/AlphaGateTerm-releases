@@ -1,53 +1,55 @@
-# AlphaGateTerm
+# RasdTerm (by Rasdar)
 
-**DevSecOps, Cloud, and SysOps Terminal Workstation**
+**Security-First DevSecOps, Cloud, and SysOps Terminal Workstation**
 
-**Website:** https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/
+**Website:** https://abdulrahman-a-muhammad0.github.io/RasdTerm-releases/
 
-[![Latest Release](https://img.shields.io/github/v/release/abdulrahman-a-muhammad0/AlphaGateTerm-releases?style=flat-square&color=10b981)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
-[![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-0ea5e9?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
-[![Freeware](https://img.shields.io/badge/price-Free%20Forever-64748b?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/abdulrahman-a-muhammad0/RasdTerm-releases?style=flat-square&color=10b981)](https://github.com/abdulrahman-a-muhammad0/RasdTerm-releases/releases/latest)
+[![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-0ea5e9?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/RasdTerm-releases/releases/latest)
+[![Freeware](https://img.shields.io/badge/price-Free%20Forever-64748b?style=flat-square)](https://github.com/abdulrahman-a-muhammad0/RasdTerm-releases/releases/latest)
 
-AlphaGateTerm is a security-hardened, environment-aware SSH, SFTP, RDP, VNC, Serial, and local shell workstation built for infrastructure operators and DevSecOps engineers. Every installer ships with Electron hardening fuses verified at build time and automatic update support.
+**RasdTerm** is a security-hardened, environment-aware SSH, SFTP, RDP, VNC, Serial, and local shell workstation built by **Rasdar** for infrastructure operators, MSPs, and DevSecOps engineers. Every installer ships with Electron hardening fuses verified at build time and automatic update support.
+
+Part of the **Rasdar** operational suite alongside **RasdRMM** (branch network, ISP outage proof, and endpoint RMM platform).
 
 ---
 
 ## Downloads
 
-Download the latest installers and `SHA256SUMS.txt` from the [Latest Release](https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/latest):
+Download the latest installers and `SHA256SUMS.txt` from the [Latest Release](https://github.com/abdulrahman-a-muhammad0/RasdTerm-releases/releases/latest):
 
 | Platform | Architecture | Format | Notes |
 | :--- | :--- | :--- | :--- |
 | **Windows** | `x64` | NSIS Installer (`.exe`) | Auto-updates supported |
 | **macOS** | Apple Silicon (`arm64`) | Disk Image (`.dmg`) | Update notifications enabled |
 | **Linux** | `x64` | `.AppImage` / `.deb` | Auto-updates supported |
-| **All** | — | `SHA256SUMS.txt` | Build checksums |
+| **All** | - | `SHA256SUMS.txt` | Build checksums |
 
 ### Install via CLI (SHA-256 Verified)
 
 **Windows (PowerShell):**
 ```powershell
-irm https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/install.ps1 | iex
+irm https://abdulrahman-a-muhammad0.github.io/RasdTerm-releases/install.ps1 | iex
 # Silent install:
-$env:ALPHAGATETERM_SILENT='1'; irm https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/install.ps1 | iex
+$env:RASDTERM_SILENT='1'; irm https://abdulrahman-a-muhammad0.github.io/RasdTerm-releases/install.ps1 | iex
 ```
 
 **Linux / macOS (Apple Silicon):**
 ```bash
-curl -fsSL https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/install.sh | bash
+curl -fsSL https://abdulrahman-a-muhammad0.github.io/RasdTerm-releases/install.sh | bash
 ```
 
 **Debian / Ubuntu Direct (`apt`):**
 ```bash
-curl -fLO https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/download/v1.0.0/AlphaGateTerm-1.0.0-linux-amd64.deb
-curl -fLO https://github.com/abdulrahman-a-muhammad0/AlphaGateTerm-releases/releases/download/v1.0.0/SHA256SUMS.txt
+curl -fLO https://github.com/abdulrahman-a-muhammad0/RasdTerm-releases/releases/download/v1.0.0/RasdTerm-1.0.0-linux-amd64.deb
+curl -fLO https://github.com/abdulrahman-a-muhammad0/RasdTerm-releases/releases/download/v1.0.0/SHA256SUMS.txt
 sha256sum -c SHA256SUMS.txt --ignore-missing
-sudo apt-get install -y ./AlphaGateTerm-1.0.0-linux-amd64.deb
+sudo apt-get install -y ./RasdTerm-1.0.0-linux-amd64.deb
 ```
 
 **GitHub CLI (`gh`):**
 ```bash
-gh release download --repo abdulrahman-a-muhammad0/AlphaGateTerm-releases --pattern "SHA256SUMS.txt" --pattern "*.exe"
+gh release download --repo abdulrahman-a-muhammad0/RasdTerm-releases --pattern "SHA256SUMS.txt" --pattern "*.exe"
 ```
 
 ---
@@ -58,14 +60,14 @@ Compare the downloaded installer against `SHA256SUMS.txt` from the release page:
 
 **Windows (PowerShell):**
 ```powershell
-Get-FileHash .\AlphaGateTerm-1.0.0-win-x64-installer.exe -Algorithm SHA256
+Get-FileHash .\RasdTerm-1.0.0-win-x64-installer.exe -Algorithm SHA256
 ```
 
 **Linux / macOS:**
 ```bash
 sha256sum -c SHA256SUMS.txt --ignore-missing
 # or on macOS:
-shasum -a 256 AlphaGateTerm-*.dmg
+shasum -a 256 RasdTerm-*.dmg
 ```
 
 > [!NOTE]
@@ -95,13 +97,13 @@ Every release binary is checked post-build for Electron Fuses:
 - `EnableCookieEncryption = Enabled`
 - `EnableNodeCliInspectArguments = Disabled`
 
-Per-user data is stored outside the program install folder (`%APPDATA%\AlphaGate` on Windows: `home\.ssh\config`, `Keys\`, `Scripts\`, encrypted vault, and logs), so app updates and uninstalls preserve your keys, scripts, and settings. Drop SSH private keys into `Keys\` to auto-generate connection profiles on startup.
+Per-user data is stored outside the program install folder (`%APPDATA%\alphagate` on Windows: `home\.ssh\config`, `Keys\`, `Scripts\`, encrypted vault, and logs), so app updates and uninstalls preserve your keys, scripts, and settings. Drop SSH private keys into `Keys\` to auto-generate connection profiles on startup.
 
 ---
 
-## Creator
+## Creator & Brand
 
-**Abdulrahman A. Muhammad** — DevSecOps / DevOps Engineer
+**Rasdar** - Built by **Abdulrahman A. Muhammad** (DevSecOps / DevOps Engineer)
 
 - LinkedIn: [linkedin.com/in/Abdulrahman-A-Muhammad](https://www.linkedin.com/in/Abdulrahman-A-Muhammad)
 - GitHub: [github.com/abdulrahman-a-muhammad0](https://github.com/abdulrahman-a-muhammad0)
@@ -114,4 +116,4 @@ Per-user data is stored outside the program install folder (`%APPDATA%\AlphaGate
 ## License & Attribution
 
 Free to download and use (closed-source binary distribution).
-Copyright (c) 2026 Abdulrahman A. Muhammad (AlphaGate). Built on upstream [electerm](https://github.com/electerm/electerm) (Copyright (c) since 2017 ZHAO Xudong, MIT License).
+Copyright (c) 2026 Abdulrahman A. Muhammad (Rasdar). Built on upstream [electerm](https://github.com/electerm/electerm) (Copyright (c) since 2017 ZHAO Xudong, MIT License).

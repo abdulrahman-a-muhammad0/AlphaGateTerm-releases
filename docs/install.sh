@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# AlphaGateTerm Linux & macOS CLI Installer
+# RasdTerm (by Rasdar) Linux & macOS CLI Installer
 # Fetches the latest release from GitHub, verifies SHA-256 against SHA256SUMS.txt, and installs.
-# Optional: ALPHAGATETERM_FORMAT=appimage bash install.sh (on Linux to force AppImage instead of .deb)
+# Optional: RASDTERM_FORMAT=appimage bash install.sh (on Linux to force AppImage instead of .deb)
 
 set -euo pipefail
 
-REPO="abdulrahman-a-muhammad0/AlphaGateTerm-releases"
+REPO="abdulrahman-a-muhammad0/RasdTerm-releases"
 API_URL="https://api.github.com/repos/${REPO}/releases/latest"
 
 need_cmd() {
@@ -29,7 +29,7 @@ case "$OS" in
       echo "Error: Linux installers currently target x86_64/amd64 (detected: $ARCH)." >&2
       exit 1
     fi
-    if [[ "${ALPHAGATETERM_FORMAT:-}" == "appimage" ]]; then
+    if [[ "${RASDTERM_FORMAT:-}" == "appimage" ]]; then
       ASSET_PATTERN='\.AppImage"$'
     elif command -v dpkg >/dev/null 2>&1 && command -v apt-get >/dev/null 2>&1; then
       ASSET_PATTERN='\.deb"$'
@@ -50,8 +50,8 @@ case "$OS" in
     ;;
 esac
 
-echo "Fetching latest AlphaGateTerm release metadata..."
-RELEASE_JSON="$(curl -fsSL -H 'Accept: application/vnd.github+json' -H 'User-Agent: AlphaGateTerm-CLI-Installer' "$API_URL")"
+echo "Fetching latest RasdTerm release metadata..."
+RELEASE_JSON="$(curl -fsSL -H 'Accept: application/vnd.github+json' -H 'User-Agent: RasdTerm-CLI-Installer' "$API_URL")"
 
 URLS="$(printf '%s\n' "$RELEASE_JSON" | grep -oE '"browser_download_url"[[:space:]]*:[[:space:]]*"[^"]+"' | sed -E 's/.*"([^"]+)"/\1/')"
 
@@ -108,14 +108,14 @@ case "$ASSET_NAME" in
     else
       sudo apt-get install -y "${TMPDIR_WORK}/${ASSET_NAME}"
     fi
-    echo "AlphaGateTerm installed. Launch with 'alphagate' or your desktop launcher."
+    echo "RasdTerm installed. Launch with 'alphagate' or your desktop launcher."
     ;;
   *.AppImage)
     mkdir -p "${HOME}/.local/bin"
-    DEST="${HOME}/.local/bin/alphagateterm"
+    DEST="${HOME}/.local/bin/rasdterm"
     install -m 0755 "${TMPDIR_WORK}/${ASSET_NAME}" "$DEST"
-    echo "AlphaGateTerm AppImage installed at ${DEST}."
-    echo "Ensure \${HOME}/.local/bin is on your PATH, then run: alphagateterm"
+    echo "RasdTerm AppImage installed at ${DEST}."
+    echo "Ensure \${HOME}/.local/bin is on your PATH, then run: rasdterm"
     ;;
   *.dmg)
     MOUNT_POINT="$(mktemp -d)"
