@@ -41,10 +41,10 @@ curl -fsSL https://rasdar-io.web.app/rasdterm/install.sh | bash
 
 **Debian / Ubuntu Direct (`apt`):**
 ```bash
-curl -fLO https://github.com/rasdar-io/RasdTerm-releases/releases/download/v1.0.5/RasdTerm-1.0.5-linux-amd64.deb
-curl -fLO https://github.com/rasdar-io/RasdTerm-releases/releases/download/v1.0.5/SHA256SUMS.txt
+curl -fLO https://github.com/rasdar-io/RasdTerm-releases/releases/download/v1.0.6/RasdTerm-1.0.6-linux-amd64.deb
+curl -fLO https://github.com/rasdar-io/RasdTerm-releases/releases/download/v1.0.6/SHA256SUMS.txt
 sha256sum -c SHA256SUMS.txt --ignore-missing
-sudo apt-get install -y ./RasdTerm-1.0.5-linux-amd64.deb
+sudo apt-get install -y ./RasdTerm-1.0.6-linux-amd64.deb
 ```
 
 **GitHub CLI (`gh`):**
@@ -60,7 +60,7 @@ Compare the downloaded installer against `SHA256SUMS.txt` from the release page:
 
 **Windows (PowerShell):**
 ```powershell
-Get-FileHash .\RasdTerm-1.0.5-win-x64-installer.exe -Algorithm SHA256
+Get-FileHash .\RasdTerm-1.0.6-win-x64-installer.exe -Algorithm SHA256
 ```
 
 **Linux / macOS:**
@@ -83,7 +83,8 @@ shasum -a 256 RasdTerm-*.dmg
 - **Parallel Fleet Runner & MultiExec (`Ctrl+Alt+E`)**: Execute commands across multiple SSH hosts concurrently with redacted Markdown incident reports, or mirror keystrokes under a guarded `LIVE BROADCAST` interlock.
 - **Global SSH Tunnels (`Ctrl+Alt+T`) & NetTools (`Ctrl+Alt+N`)**: Manage all `-L` / `-R` / `-D` forwards across active tabs and run built-in TCP port scans, DNS lookups, ping, traceroute, and NIC inspection without shell injection.
 - **Cloud & Kubernetes Context HUD (`Ctrl+Alt+K`)**: Inspect and switch `KUBECONFIG` contexts and view AWS, Azure, GCP, and OpenBao session state.
-- **Automation Runbooks & Safe Macros**: 27 built-in DevSecOps, Cloud, SRE, and SysOps runbooks with `{{variable}}` prompts, self-deleting `# mode: exec` execution, and prompt-aware macro recording with secret placeholders.
+- **Automation Runbooks & Safe Macros**: 52 built-in DevSecOps, Cloud, SRE, and SysOps runbooks across 8 categories (System, Network, Security, Containers, Cloud, Databases, DevOps, Windows) with `{{variable}}` prompts, self-deleting `# mode: exec` execution, and prompt-aware macro recording with secret placeholders.
+- **v1.0.6 workflow upgrades**: `+` opens your default shell in one click with a chevron menu for PowerShell, WSL, CMD and recent SSH hosts; update and Vault/OpenBao status live in the footer next to `MASK`; PROD/STG/DEV tabs and terminal rims are color-tinted; `Ctrl+K` has Hosts, Runbooks, Vault, Tunnels and Recent tabs with pinned favorites; split panes get a title strip with a Broadcast toggle; Settings gains a Recommended Defaults card and search highlighting.
 - **SSH Hygiene, Audit Viewer & Workstation Lock (`Ctrl+Alt+L`)**: Inspect SSH keys/`known_hosts`, search redacted session transcripts, and lock the cockpit with clipboard clearing.
 
 ---
