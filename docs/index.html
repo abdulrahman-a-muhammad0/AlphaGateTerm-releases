@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261206">
+  <link rel="stylesheet" href="styles.css?v=20261206b">
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -54,6 +54,7 @@
         <a class="btn btn-primary btn-sm" href="#downloads">Download</a>
       </div>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
@@ -124,7 +125,7 @@
                   <div class="term-line"><span class="t-prompt">ops@prod-k8s-eu-01:~$</span> env | grep -E 'AWS|VAULT'</div>
                   <div class="term-line">AWS_ACCESS_KEY_ID=<span class="t-masked">[REDACTED AWS KEY]</span></div>
                   <div class="term-line">VAULT_TOKEN=<span class="t-masked">[REDACTED SECRET]</span></div>
-                  <div class="term-line"><span class="t-prompt">ops@prod-k8s-eu-01:~$</span> kubectl get pods -n payments</div>
+                  <div class="term-line"><span class="t-prompt">ops@prod-k8s-eu-01:~$</span> kubectl get pods -n payments<span class="term-cursor" aria-hidden="true"></span></div>
                   <div class="term-line t-ok">NAME &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READY &nbsp;STATUS &nbsp;&nbsp;RESTARTS</div>
                   <div class="term-line">checkout-api-7f9b8c-k2m9p &nbsp;1/1 &nbsp;&nbsp;&nbsp;Running &nbsp;0</div>
                   <div class="term-line">ledger-worker-5d4c2-x8q1n &nbsp;1/1 &nbsp;&nbsp;&nbsp;Running &nbsp;0</div>
@@ -348,7 +349,7 @@
                     <button type="button" class="stage-btn danger-btn" data-cockpit-cmd="rm -rf /var/lib/etcd/*">rm -rf /var/lib/etcd/*</button>
                   </div>
                   <div class="term-output stage-screen" id="cockpit-demo-output">
-                    <div class="term-line"><span class="t-prompt" id="cockpit-demo-prompt">ops@prod-k8s-eu-01:~$</span> <span id="cockpit-demo-cmd">kubectl get pods -n payments</span></div>
+                    <div class="term-line"><span class="t-prompt" id="cockpit-demo-prompt">ops@prod-k8s-eu-01:~$</span> <span id="cockpit-demo-cmd">kubectl get pods -n payments</span><span class="term-cursor" aria-hidden="true"></span></div>
                     <div id="cockpit-demo-lines">
                       <div class="term-line t-ok">NAME &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READY &nbsp;STATUS &nbsp;&nbsp;RESTARTS</div>
                       <div class="term-line">checkout-api-7f9b8c-k2m9p &nbsp;1/1 &nbsp;&nbsp;&nbsp;Running &nbsp;0</div>
@@ -916,6 +917,6 @@ Fuses (read back post-build):
     </div>
   </footer>
 
-  <script src="app.js?v=20261206"></script>
+  <script src="app.js?v=20261206b"></script>
 </body>
 </html>

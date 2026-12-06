@@ -82,7 +82,11 @@
           await navigator.clipboard.writeText(text)
           const prev = copyBtn.textContent
           copyBtn.textContent = 'Copied'
-          setTimeout(() => { copyBtn.textContent = prev }, 1600)
+          copyBtn.classList.add('copied')
+          setTimeout(() => {
+            copyBtn.textContent = prev
+            copyBtn.classList.remove('copied')
+          }, 1600)
         } catch {}
       })
     }
@@ -233,6 +237,12 @@ gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.deb}" 
 gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.mac}" --pattern "SHA256SUMS.txt"   # macOS arm64`
     }
     codeEl.textContent = commands[currentCliTab] || commands['win-script']
+    const cliPre = codeEl.parentElement
+    if (cliPre && cliPre.classList.contains('cli-code')) {
+      cliPre.classList.remove('flash')
+      void cliPre.offsetWidth
+      cliPre.classList.add('flash')
+    }
     if (linkEl) {
       if (currentCliTab === 'win-script') {
         linkEl.href = `${PAGES_BASE}/install.ps1`
@@ -270,7 +280,11 @@ gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.mac}" 
           await navigator.clipboard.writeText(text)
           const prev = copyBtn.textContent
           copyBtn.textContent = 'Copied'
-          setTimeout(() => { copyBtn.textContent = prev }, 1600)
+          copyBtn.classList.add('copied')
+          setTimeout(() => {
+            copyBtn.textContent = prev
+            copyBtn.classList.remove('copied')
+          }, 1600)
         } catch {}
       })
     }
@@ -605,9 +619,85 @@ gh release download ${currentTag} --repo ${REPO} --pattern "${activeFiles.mac}" 
     }
   }
 
+  function setupAnimations () {
+    // 1. Top Scroll Progress Bar
+    const progressEl = document.getElementById('scroll-progress')
+    let ticking = false
+    const updateProgress = () => {
+      ticking = false
+      if (!progressEl) return
+      const doc = document.documentElement
+      const max = doc.scrollHeight - doc.clientHeight
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+      progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true
+        window.requestAnimationFrame(updateProgress)
+      }
+    }, { passive: true })
+    updateProgress()
+
+    // 2. ScrollSpy Active Nav Link
+    const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')]
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean)
+    if (sections.length && 'IntersectionObserver' in window) {
+      const navObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = '#' + entry.target.id
+            navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id))
+          }
+        })
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0.01 })
+      sections.forEach(sec => navObs.observe(sec))
+    }
+
+    // 3. Progressive Scroll Reveals
+    const revealTargets = document.querySelectorAll(
+      '.section-head, .metric-item, .download-card, .cli-box, .security-panel, .shortcuts-card, .creator-shell, .faq-list details'
+    )
+    if (revealTargets.length && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('reveal-ready')
+      revealTargets.forEach((el, idx) => {
+        el.classList.add('reveal')
+        if (el.matches('.metric-item, .download-card, .faq-list details')) {
+          el.style.transitionDelay = `${(idx % 4) * 55}ms`
+        }
+      })
+      const revealObs = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            obs.unobserve(entry.target)
+          }
+        })
+      }, { threshold: 0.02, rootMargin: '0px' })
+      revealTargets.forEach(el => {
+        const rect = el.getBoundingClientRect()
+        if (rect.top < window.innerHeight * 0.96) {
+          el.classList.add('is-visible')
+        } else {
+          revealObs.observe(el)
+        }
+      })
+    }
+
+    // 4. Subtle Pointer Spotlight on Cards
+    document.querySelectorAll('.download-card, .creator-shell, .feature-item').forEach(el => {
+      el.addEventListener('pointermove', (ev) => {
+        const r = el.getBoundingClientRect()
+        el.style.setProperty('--mx', `${Math.round(ev.clientX - r.left)}px`)
+        el.style.setProperty('--my', `${Math.round(ev.clientY - r.top)}px`)
+      }, { passive: true })
+    })
+  }
+
   setupPreviewTabs()
   setupFeatureExplorer()
   setupCliTabs()
   setupVerifyTabs()
+  setupAnimations()
   hydrateLatestRelease()
 })()
