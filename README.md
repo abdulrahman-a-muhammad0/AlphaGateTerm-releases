@@ -41,10 +41,10 @@ curl -fsSL https://rasdar-io.web.app/rasdterm/install.sh | bash
 
 **Debian / Ubuntu Direct (`apt`):**
 ```bash
-curl -fLO https://github.com/rasdar-io/RasdTerm-releases/releases/download/v1.0.3/RasdTerm-1.0.3-linux-amd64.deb
-curl -fLO https://github.com/rasdar-io/RasdTerm-releases/releases/download/v1.0.3/SHA256SUMS.txt
+curl -fLO https://github.com/rasdar-io/RasdTerm-releases/releases/download/v1.0.5/RasdTerm-1.0.5-linux-amd64.deb
+curl -fLO https://github.com/rasdar-io/RasdTerm-releases/releases/download/v1.0.5/SHA256SUMS.txt
 sha256sum -c SHA256SUMS.txt --ignore-missing
-sudo apt-get install -y ./RasdTerm-1.0.3-linux-amd64.deb
+sudo apt-get install -y ./RasdTerm-1.0.5-linux-amd64.deb
 ```
 
 **GitHub CLI (`gh`):**
@@ -60,7 +60,7 @@ Compare the downloaded installer against `SHA256SUMS.txt` from the release page:
 
 **Windows (PowerShell):**
 ```powershell
-Get-FileHash .\RasdTerm-1.0.3-win-x64-installer.exe -Algorithm SHA256
+Get-FileHash .\RasdTerm-1.0.5-win-x64-installer.exe -Algorithm SHA256
 ```
 
 **Linux / macOS:**
