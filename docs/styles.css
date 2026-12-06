@@ -594,16 +594,16 @@ code {
 
 .feature-nav {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .feature-item {
   width: 100%;
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 12px;
   text-align: left;
-  padding: 14px 16px;
+  padding: 12px 14px;
   border-radius: var(--radius);
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -756,13 +756,14 @@ button.rail-icon.active {
 }
 
 .stage-btn {
-  padding: 7px 12px;
-  border-radius: 8px;
+  padding: 5px 10px;
+  border-radius: 7px;
   background: var(--surface-3);
   border: 1px solid var(--border);
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
+  white-space: nowrap;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
@@ -1123,7 +1124,8 @@ button.rail-icon.active {
   font-size: 0.78rem;
   color: var(--cyan);
   margin-bottom: 14px;
-  word-break: break-all;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .dl-dual {
@@ -1167,29 +1169,76 @@ button.rail-icon.active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 13px 16px;
-  background: rgba(13, 19, 29, 0.92);
+  gap: 14px;
+  padding: 14px 18px;
+  background: #0b1018;
   border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
 }
 
-.cli-head > div {
+.cli-head-title {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
+}
+
+.cli-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .cli-head strong {
-  font-size: 0.95rem;
+  font-size: 0.96rem;
 }
 
-.cli-head span {
+.cli-head span.t-muted {
   font-size: 0.82rem;
 }
 
+.cli-tabs-bar {
+  padding: 8px 14px;
+  background: #080c11;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
 .cli-tabs {
-  flex-wrap: wrap;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-width: max-content;
+}
+
+.cli-tabs .verify-tab {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cli-tabs .verify-tab:hover {
+  color: var(--text);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.cli-tabs .verify-tab.active {
+  background: rgba(14, 159, 142, 0.18);
+  color: var(--cyan);
+  border-color: rgba(43, 212, 200, 0.35);
+}
+
+.cli-code {
+  background: #06090e;
+  margin: 0;
+  padding: 18px 20px;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: #7ee7d8;
 }
 
 .verify-bar {
@@ -1365,7 +1414,7 @@ details p {
 .creator-shell {
   position: relative;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 0.94fr 1.06fr;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 16px;

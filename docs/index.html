@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261206">
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -638,28 +638,30 @@ Fuses (read back post-build):
 
         <div class="cli-box" aria-label="Install via CLI">
           <div class="cli-head">
-            <div>
-              <strong>Install via CLI (All Valid Methods)</strong>
-              <span class="t-muted">Every CLI path verifies cryptographic SHA-256 checksums before installing</span>
-            </div>
-            <span class="tag-ok">SHA-256 VERIFIED</span>
-          </div>
-          <div class="verify-bar">
-            <div class="verify-tabs cli-tabs" role="tablist" aria-label="CLI installation methods">
-              <button type="button" class="verify-tab active" data-cli-tab="win-script" role="tab" aria-selected="true">Windows (One-Liner)</button>
-              <button type="button" class="verify-tab" data-cli-tab="win-manual" role="tab" aria-selected="false">Windows (Direct / Silent)</button>
-              <button type="button" class="verify-tab" data-cli-tab="linux-deb" role="tab" aria-selected="false">Linux (.deb / apt)</button>
-              <button type="button" class="verify-tab" data-cli-tab="linux-appimage" role="tab" aria-selected="false">Linux (AppImage)</button>
-              <button type="button" class="verify-tab" data-cli-tab="unix-script" role="tab" aria-selected="false">Linux / macOS (Script)</button>
-              <button type="button" class="verify-tab" data-cli-tab="mac-dmg" role="tab" aria-selected="false">macOS (curl + hdiutil)</button>
-              <button type="button" class="verify-tab" data-cli-tab="gh-cli" role="tab" aria-selected="false">GitHub CLI (gh)</button>
+            <div class="cli-head-title">
+              <div class="cli-title-row">
+                <strong>Install via CLI</strong>
+                <span class="tag-ok">SHA-256 VERIFIED</span>
+              </div>
+              <span class="t-muted">Every CLI option verifies cryptographic checksums before installing</span>
             </div>
             <div class="verify-actions">
               <a id="cli-script-link" class="btn btn-ghost btn-sm" href="https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/install.ps1" target="_blank" rel="noopener">Inspect Script</a>
               <button type="button" id="copy-cli-btn" class="btn btn-outline btn-sm">Copy Command</button>
             </div>
           </div>
-          <pre class="verify-code"><code id="cli-command">irm https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/install.ps1 | iex</code></pre>
+          <div class="cli-tabs-bar">
+            <div class="verify-tabs cli-tabs" role="tablist" aria-label="CLI installation methods">
+              <button type="button" class="verify-tab active" data-cli-tab="win-script" role="tab" aria-selected="true">PowerShell</button>
+              <button type="button" class="verify-tab" data-cli-tab="win-manual" role="tab" aria-selected="false">Win Direct</button>
+              <button type="button" class="verify-tab" data-cli-tab="unix-script" role="tab" aria-selected="false">Linux / macOS</button>
+              <button type="button" class="verify-tab" data-cli-tab="linux-deb" role="tab" aria-selected="false">Debian / .deb</button>
+              <button type="button" class="verify-tab" data-cli-tab="linux-appimage" role="tab" aria-selected="false">AppImage</button>
+              <button type="button" class="verify-tab" data-cli-tab="mac-dmg" role="tab" aria-selected="false">macOS DMG</button>
+              <button type="button" class="verify-tab" data-cli-tab="gh-cli" role="tab" aria-selected="false">GitHub CLI</button>
+            </div>
+          </div>
+          <pre class="verify-code cli-code"><code id="cli-command">irm https://abdulrahman-a-muhammad0.github.io/AlphaGateTerm-releases/install.ps1 | iex</code></pre>
         </div>
 
         <div class="notice-banner" role="note">
@@ -792,7 +794,7 @@ Fuses (read back post-build):
           <div class="creator-profile">
             <div class="creator-identity">
               <div class="creator-avatar-wrap">
-                <img src="https://github.com/abdulrahman-a-muhammad0.png?size=160" alt="Abdulrahman A. Muhammad" width="80" height="80" loading="lazy" class="creator-avatar">
+                <img src="https://github.com/abdulrahman-a-muhammad0.png?size=160" alt="Abdulrahman A. Muhammad" width="80" height="80" loading="eager" class="creator-avatar">
               </div>
               <div>
                 <div class="creator-badge-row">
@@ -914,6 +916,6 @@ Fuses (read back post-build):
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261206"></script>
 </body>
 </html>

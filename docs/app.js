@@ -30,7 +30,7 @@
 
   function formatSize (bytes) {
     if (!bytes) return ''
-    return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
+    return (bytes / (1024 * 1024)).toFixed(1) + '\u00A0MB'
   }
 
   function renderVerifyCommand () {
