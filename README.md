@@ -2,7 +2,7 @@
 
 **Security-First DevSecOps, Cloud, and SysOps Terminal Workstation**
 
-**Website:** https://rasdar-io.web.app/rasdterm (Mirror: https://rasdar-io.github.io/RasdTerm-releases/)
+**Website:** https://rasdar-io.web.app/rasdterm
 
 [![Latest Release](https://img.shields.io/github/v/release/rasdar-io/RasdTerm-releases?style=flat-square&color=10b981)](https://github.com/rasdar-io/RasdTerm-releases/releases/latest)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-0ea5e9?style=flat-square)](https://github.com/rasdar-io/RasdTerm-releases/releases/latest)
@@ -29,14 +29,14 @@ Download the latest installers and `SHA256SUMS.txt` from the [Latest Release](ht
 
 **Windows (PowerShell):**
 ```powershell
-irm https://rasdar-io.github.io/RasdTerm-releases/install.ps1 | iex
+irm https://rasdar-io.web.app/rasdterm/install.ps1 | iex
 # Silent install:
-$env:RASDTERM_SILENT='1'; irm https://rasdar-io.github.io/RasdTerm-releases/install.ps1 | iex
+$env:RASDTERM_SILENT='1'; irm https://rasdar-io.web.app/rasdterm/install.ps1 | iex
 ```
 
 **Linux / macOS (Apple Silicon):**
 ```bash
-curl -fsSL https://rasdar-io.github.io/RasdTerm-releases/install.sh | bash
+curl -fsSL https://rasdar-io.web.app/rasdterm/install.sh | bash
 ```
 
 **Debian / Ubuntu Direct (`apt`):**
@@ -107,7 +107,7 @@ Per-user data is stored outside the program install folder (`%APPDATA%\alphagate
 
 - Rasdar Website: [rasdar-io.web.app](https://rasdar-io.web.app/)
 - Rasdar One: [rasdar-io.web.app/one](https://rasdar-io.web.app/one)
-- RasdTerm Website: [rasdar-io.github.io/RasdTerm-releases](https://rasdar-io.github.io/RasdTerm-releases/)
+- RasdTerm Website: [rasdar-io.web.app/rasdterm](https://rasdar-io.web.app/rasdterm)
 - LinkedIn: [linkedin.com/company/rasdar](https://www.linkedin.com/company/rasdar)
 - Releases: [github.com/rasdar-io/RasdTerm-releases](https://github.com/rasdar-io/RasdTerm-releases/releases)
 
