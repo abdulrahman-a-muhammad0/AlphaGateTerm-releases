@@ -101,19 +101,17 @@ Per-user data is stored outside the program install folder (`%APPDATA%\alphagate
 
 ---
 
-## Creator & Brand
+## Publisher
 
-**Rasdar** - Built by **Abdulrahman A. Muhammad** (DevSecOps / DevOps Engineer)
+**Rasdar** - Local-first infrastructure operations, DevSecOps tooling, and network monitoring software (**RasdTerm** and **RasdRMM**) for MENA & global teams.
 
-- LinkedIn: [linkedin.com/in/Abdulrahman-A-Muhammad](https://www.linkedin.com/in/Abdulrahman-A-Muhammad)
-- GitHub: [github.com/abdulrahman-a-muhammad0](https://github.com/abdulrahman-a-muhammad0)
-- Blog (MrAlphaHub): [abdulrahmanalpha.hashnode.dev](https://abdulrahmanalpha.hashnode.dev)
-- X / Twitter: [twitter.com/AbdurahmanAlpha](https://twitter.com/AbdurahmanAlpha)
-- Email: [abdulrahman.a.muhammad00@gmail.com](mailto:abdulrahman.a.muhammad00@gmail.com)
+- Website: [RasdTerm by Rasdar](https://abdulrahman-a-muhammad0.github.io/RasdTerm-releases/)
+- LinkedIn: [linkedin.com/company/rasdar](https://www.linkedin.com/company/rasdar)
+- Releases: [github.com/abdulrahman-a-muhammad0/RasdTerm-releases](https://github.com/abdulrahman-a-muhammad0/RasdTerm-releases/releases)
 
 ---
 
 ## License & Attribution
 
 Free to download and use (closed-source binary distribution).
-Copyright (c) 2026 Abdulrahman A. Muhammad (Rasdar). Built on upstream [electerm](https://github.com/electerm/electerm) (Copyright (c) since 2017 ZHAO Xudong, MIT License).
+Copyright (c) 2026 Rasdar. Built on upstream [electerm](https://github.com/electerm/electerm) (Copyright (c) since 2017 ZHAO Xudong, MIT License).

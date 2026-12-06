@@ -1561,6 +1561,22 @@ details p {
   flex-shrink: 0;
 }
 
+.rasdar-mark-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.channel-icon-plain {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
 .creator-avatar {
   display: block;
   width: 80px;

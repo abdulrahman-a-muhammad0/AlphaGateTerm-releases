@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="RasdRMM">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#102f3a" stroke="#1b4a59" stroke-width="2"/>
+  <path d="M19 42L32 22L45 42" fill="none" stroke="#7fe4d2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="21" y1="42" x2="43" y2="42" stroke="#1b4a59" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="32" cy="21" r="5" fill="#7fe4d2"/>
+  <circle cx="18" cy="43" r="4.5" fill="#102f3a" stroke="#7fe4d2" stroke-width="3"/>
+  <circle cx="46" cy="43" r="4.5" fill="#102f3a" stroke="#7fe4d2" stroke-width="3"/>
+  <circle cx="32" cy="21" r="2" fill="#102f3a"/>
+</svg>
