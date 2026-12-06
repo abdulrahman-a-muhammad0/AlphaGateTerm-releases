@@ -105,7 +105,9 @@ Per-user data is stored outside the program install folder (`%APPDATA%\alphagate
 
 **Rasdar** - Local-first infrastructure operations, DevSecOps tooling, and modular MSP/network monitoring software (**RasdTerm** and **Rasdar One**) for MENA & global teams.
 
-- Website: [RasdTerm by Rasdar](https://rasdar-io.github.io/RasdTerm-releases/)
+- Rasdar Website: [rasdar-io.web.app](https://rasdar-io.web.app/)
+- Rasdar One: [rasdar-one.web.app](https://rasdar-one.web.app/)
+- RasdTerm Website: [rasdar-io.github.io/RasdTerm-releases](https://rasdar-io.github.io/RasdTerm-releases/)
 - LinkedIn: [linkedin.com/company/rasdar](https://www.linkedin.com/company/rasdar)
 - Releases: [github.com/rasdar-io/RasdTerm-releases](https://github.com/rasdar-io/RasdTerm-releases/releases)
 
