@@ -10,7 +10,7 @@
 
 **RasdTerm** is a security-hardened, environment-aware SSH, SFTP, RDP, VNC, Serial, and local shell workstation built by **Rasdar** for infrastructure operators, MSPs, and DevSecOps engineers. Every installer ships with Electron hardening fuses verified at build time and automatic update support.
 
-Part of the **Rasdar** operational suite alongside **RasdRMM** (branch network, ISP outage proof, and endpoint RMM platform).
+Part of the **Rasdar** operational suite alongside **Rasdar One** (modular MSP & infrastructure platform featuring **RasdNet**, **RasdCore**, **RasdID**, **RasdPay**, **RasdDesk**, **RasdVault**, **RasdShield**, and **RasdInsight** - coming soon).
 
 ---
 
@@ -103,7 +103,7 @@ Per-user data is stored outside the program install folder (`%APPDATA%\alphagate
 
 ## Publisher
 
-**Rasdar** - Local-first infrastructure operations, DevSecOps tooling, and network monitoring software (**RasdTerm** and **RasdRMM**) for MENA & global teams.
+**Rasdar** - Local-first infrastructure operations, DevSecOps tooling, and modular MSP/network monitoring software (**RasdTerm** and **Rasdar One**) for MENA & global teams.
 
 - Website: [RasdTerm by Rasdar](https://abdulrahman-a-muhammad0.github.io/RasdTerm-releases/)
 - LinkedIn: [linkedin.com/company/rasdar](https://www.linkedin.com/company/rasdar)
